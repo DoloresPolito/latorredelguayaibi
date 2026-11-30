@@ -253,15 +253,7 @@ export default function HistoryScroll({ t }: HistoryScrollProps) {
             </div>
           </div>
 
-          {/* 13. Cierre: la frase de Cambá */}
-          <div className={`${styles.panel} ${styles.closing}`}>
-            <blockquote className={styles.closingText}>
-              <p className={styles.serifLarge}>{t.closing.quote}</p>
-              <footer className={styles.small}>— {t.closing.author}</footer>
-            </blockquote>
-          </div>
-
-          {/* 14. Final: la foto de las almenas se abre hasta ocupar la pantalla */}
+          {/* 13. Final: la foto de las almenas se abre hasta ocupar la pantalla */}
           <div className={styles.next} data-shift>
             <span className={styles.nextImage}>
               <Image src={HISTORIA_IMAGES.almenas.src} alt={img.almenas} fill sizes="100vw" loading="eager" className={styles.photoImage} />

@@ -320,7 +320,6 @@ export const es = {
   // fotos que se deslizan (EnvironmentColumns) y cierre con WhatsApp.
   entorno: {
     depth: {
-      eyebrow: "Entorno",
       titleLine1: "Donde el campo",
       titleLine2: "se vuelve horizonte.",
       scroll: "Scroll",
@@ -394,7 +393,7 @@ export const es = {
       "laguna-pajonales": "Pajonales en la orilla de la laguna, con el cielo rosado del atardecer reflejado en el agua",
       "galeria-atardecer": "La galería de piedra de la casa con la luz del atardecer, el parque y un árbol solo en el campo",
       "muelle-cortinas-sol": "Cortinas blancas en el muelle movidas por el viento, con el sol poniéndose sobre la laguna",
-      "carpinchos": "Carpinchos en el pastizal y en el agua de un bañado, con árboles caídos y el cielo nublado",
+      "muelle-cortinas-laguna": "Muelle de madera sobre la laguna, con cortinas blancas al viento y una silla al sol",
       "laguna-aves-atardecer": "La laguna al atardecer, con el cielo naranja reflejado en el agua y una hilera de aves",
       "muelle-gente-atardecer": "Gente sobre el muelle de madera al atardecer, con la laguna quieta y el cielo rosado",
       "pileta-chicos-atardecer": "Chicos jugando y saltando a la pileta a contraluz, con el sol poniéndose entre los árboles",
@@ -450,10 +449,6 @@ export const es = {
         "Enrique y Marisa siguen atendiendo personalmente. Hay desayunos con chipá recién hecho, té en la galería, un muelle sobre la laguna para ver el atardecer y el canto de los pájaros todo el día.",
         "Es un lugar de otra época, donde el tiempo vuelve a ser tiempo.",
       ],
-    },
-    closing: {
-      quote: "“Habitantes de la torre más abierta y divertida.”",
-      author: "Cambá Lacour",
     },
     images: {
       hero: "La torre de piedra y la casa entre árboles, con caballos pastando en el parque",

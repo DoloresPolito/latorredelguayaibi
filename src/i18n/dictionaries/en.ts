@@ -302,7 +302,6 @@ export const en: Dictionary = {
 
   entorno: {
     depth: {
-      eyebrow: "Surroundings",
       titleLine1: "Where the countryside",
       titleLine2: "becomes horizon.",
       scroll: "Scroll",
@@ -375,7 +374,7 @@ export const en: Dictionary = {
       "laguna-pajonales": "Tall grasses on the lagoon shore, with the pink sunset sky reflected in the water",
       "galeria-atardecer": "The house's stone porch in the sunset light, with the lawn and a lone tree in the fields",
       "muelle-cortinas-sol": "White curtains blowing on the pier, with the sun setting over the lagoon",
-      "carpinchos": "Capybaras in the grassland and in the water of a marsh, with fallen trees and a cloudy sky",
+      "muelle-cortinas-laguna": "Wooden pier over the lagoon, with white curtains in the wind and a chair in the sun",
       "laguna-aves-atardecer": "The lagoon at sunset, with the orange sky reflected in the water and a line of birds",
       "muelle-gente-atardecer": "People on the wooden pier at sunset, with the still lagoon and a pink sky",
       "pileta-chicos-atardecer": "Kids playing and jumping into the pool against the light, with the sun setting between the trees",
@@ -431,10 +430,6 @@ export const en: Dictionary = {
         "Enrique and Marisa still look after guests personally. There are breakfasts with freshly baked chipá, tea on the gallery, a pier on the lagoon to watch the sunset and birdsong all day long.",
         "It is a place from another time, where time becomes time again.",
       ],
-    },
-    closing: {
-      quote: "“Dwellers of the most open and fun-loving tower.”",
-      author: "Cambá Lacour",
     },
     images: {
       hero: "The stone tower and the house among trees, with horses grazing in the grounds",

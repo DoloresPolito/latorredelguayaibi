@@ -350,17 +350,14 @@ $gap: 3vw;
 // ─────────────────────────────────────────────
 .aside {
   flex-direction: column;
-  justify-content: space-between;
+  // Todo abajo: el texto queda pegado a la foto en vez de repartirse en el alto
+  justify-content: flex-end;
   gap: $space-8;
   width: 32vw;
 
   @include mq-down(md) {
     width: 84vw;
   }
-}
-
-.aside .free {
-  margin-top: auto;
 }
 
 // Foto que se ve entera (libros1): ancho de la columna, alto según su
@@ -431,28 +428,7 @@ $gap: 3vw;
 }
 
 // ─────────────────────────────────────────────
-// 13. Cierre
-// ─────────────────────────────────────────────
-.closing {
-  gap: $gap;
-  align-items: center;
-  padding-right: 6vw;
-}
-
-.closingText {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: $space-6;
-  width: 26vw;
-
-  @include mq-down(md) {
-    width: 80vw;
-  }
-}
-
-// ─────────────────────────────────────────────
-// 14. Final: la foto de las almenas se abre con el scroll
+// 13. Final: la foto de las almenas se abre con el scroll
 // --open: 0 al asomar el panel → 1 cuando queda centrado
 // ─────────────────────────────────────────────
 .next {
@@ -464,7 +440,7 @@ $gap: 3vw;
   display: block;
   width: 100vw;
   height: 100%;
-  background-color: $dark-brown;
+  background-color: $color-background;
 
   @media (prefers-reduced-motion: reduce) {
     --open: 1;

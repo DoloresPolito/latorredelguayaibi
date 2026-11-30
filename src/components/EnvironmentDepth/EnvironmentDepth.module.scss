@@ -42,6 +42,9 @@ $travel: 4400;
 .space {
   position: absolute;
   inset: 0;
+  // perspective crea su propio contexto de apilamiento: sin z-index quedaba
+  // todo debajo de la foto final (.focus) y las fotos que siguen pasando se perdían
+  z-index: 2;
   perspective: 1000px;
   perspective-origin: 50% 50%;
 }
@@ -56,7 +59,9 @@ $travel: 4400;
   position: absolute;
   top: calc(50% + var(--y) * 1vh);
   left: calc(50% + var(--x) * 1vw);
-  width: calc(var(--w) * 1vw);
+  // En pantallas anchas y bajas el ancho también depende del alto: si no,
+  // las fotos no entran arriba y abajo del título y se pisan
+  width: calc(var(--w) * min(1vw, 1.75svh));
   aspect-ratio: var(--ratio);
   overflow: hidden;
   border-radius: 2px;
@@ -100,14 +105,7 @@ $travel: 4400;
   transform: scale(calc(1 + var(--a) * 0.25));
 }
 
-.eyebrow {
-  @include eyebrow;
-  @include enter(200ms);
-  color: rgba($forest, 0.75);
-}
-
 .title {
-  margin-top: $space-5;
   font-family: $font-heading;
   font-weight: $weight-regular;
   font-size: clamp(40px, 11vw, 56px);
@@ -277,7 +275,6 @@ $travel: 4400;
     transform: none;
   }
 
-  .eyebrow,
   .title {
     color: $butter;
   }

@@ -26,27 +26,31 @@ const photoSizes = (w: number) =>
 /**
  * Lugares donde flotan las fotos, de la más cercana a la más lejana: la foto
  * 01 va al primero, la 02 al segundo, etc. x / y: corrimiento desde el
- * centro (en vw / vh); s: tamaño (vw); z: profundidad inicial (más negativo =
+ * centro (en vw / vh); s: tamaño (vw, achicado en pantallas bajas, ver el SCSS); z: profundidad inicial (más negativo =
  * más lejos).
+ *
+ * Están elegidos para que, en todo el recorrido y en pantallas de escritorio
+ * comunes (de 1280×800 a 2560×1440, también anchas y bajas), ninguna foto
+ * se cruce con otra ni, al principio, con el título. Si se cambian, revisar
+ * que no vuelvan a superponerse.
  */
 const SLOTS: { x: number; y: number; s: number; z: number }[] = [
-  { x: -36, y: -22, s: 12, z: -150 },
-  { x: 34, y: -26, s: 12, z: -400 },
-  { x: 50, y: 28, s: 15.5, z: -650 },
-  { x: -48, y: 46, s: 14.5, z: -900 },
-  { x: 6, y: -46, s: 11, z: -1200 },
-  { x: 12, y: 58, s: 14.5, z: -1500 }, // abajo al centro: a la izquierda tapaba a la 04
-  { x: 30, y: 40, s: 13, z: -1800 },
-  { x: -34, y: -40, s: 12, z: -2100 },
-  { x: 48, y: -8, s: 12, z: -2400 },
-  { x: -16, y: 42, s: 12, z: -2700 },
-  { x: 40, y: -36, s: 12, z: -3000 },
-  { x: -46, y: -12, s: 12, z: -3300 },
-  { x: 20, y: 46, s: 12, z: -3600 },
+  { x: 41, y: -36, s: 11, z: -150 },
+  { x: 54, y: 37, s: 12, z: -400 },
+  { x: 18, y: 43, s: 12, z: -650 },
+  { x: -56, y: -42, s: 12, z: -900 },
+  { x: -4, y: -47, s: 12, z: -1200 },
+  { x: -40, y: 60, s: 13, z: -1050 }, // más cerca que la anterior: arranca nítida y más grande
+  { x: 60, y: -49, s: 12, z: -2100 }, // las últimas van a los bordes: en el centro las tapa la foto que se abre
+  { x: 40, y: -25, s: 12, z: -2400 },
+  { x: -60, y: -1, s: 12, z: -2700 },
+  { x: -60, y: 62, s: 12, z: -3000 },
+  { x: 60, y: 62, s: 12, z: -3300 },
+  { x: -55, y: -62, s: 12, z: -3600 },
 ];
 
 /** Agranda todas las fotos flotantes por igual (1 = el tamaño "s" de cada lugar) */
-const PHOTO_SCALE = 2.1;
+const PHOTO_SCALE = 2.4;
 
 /**
  * Recorte según la forma de la foto, sin pasar de 3:2 ni de 2:3, y ancho
@@ -131,7 +135,6 @@ export default function EnvironmentDepth({ t, images, fallbackAlt, photos, id = 
           </div>
 
           <div className={styles.intro}>
-            <p className={styles.eyebrow}>{t.eyebrow}</p>
             <h1 id={`${id}-title`} className={styles.title}>
               <span className={styles.line}>{t.titleLine1}</span>
               <span className={styles.line}>{t.titleLine2}</span>

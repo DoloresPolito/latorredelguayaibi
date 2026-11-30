@@ -21,10 +21,48 @@ type EnvironmentColumnsProps = {
  */
 const SHIFTS = [4, 12, 7, 15];
 
-/** Reparte las fotos en n columnas en orden: de izquierda a derecha, fila por fila. */
+/** Espacio entre fotos, en anchos de columna (aproximado, solo para repartir) */
+const GAP = 0.06;
+
+/** Alto de una foto en anchos de columna, más el espacio que la sigue */
+const heightOf = (p: EntornoPhoto) => 1 / Number(ratioOf(p)) + GAP;
+
+/**
+ * Reparte las fotos en n columnas para que todas terminen a la misma altura
+ * al final del recorrido (su alto menos lo que suben de más), sin huecos abajo:
+ * 1. En orden, cada foto va a la columna que queda más corta con ella.
+ * 2. Después intercambia fotos de filas vecinas entre columnas mientras eso
+ *    empareje los finales; el orden general se mantiene.
+ */
 function split(photos: EntornoPhoto[], n: number) {
   const columns: EntornoPhoto[][] = Array.from({ length: n }, () => []);
-  photos.forEach((photo, i) => columns[i % n].push(photo));
+  const end = (c: number) =>
+    columns[c].reduce((sum, p) => sum + heightOf(p), 0) * (1 - SHIFTS[c] / 100);
+  const spread = () => {
+    const ends = columns.map((_, c) => end(c));
+    return Math.max(...ends) - Math.min(...ends);
+  };
+
+  for (const photo of photos) {
+    const after = columns.map((_, c) => (end(c) / (1 - SHIFTS[c] / 100) + heightOf(photo)) * (1 - SHIFTS[c] / 100));
+    columns[after.indexOf(Math.min(...after))].push(photo);
+  }
+
+  for (let improved = true; improved; ) {
+    improved = false;
+    for (let a = 0; a < n; a++) {
+      for (let b = a + 1; b < n; b++) {
+        for (let i = 0; i < columns[a].length; i++) {
+          for (let j = Math.max(0, i - 1); j <= Math.min(columns[b].length - 1, i + 1); j++) {
+            const before = spread();
+            [columns[a][i], columns[b][j]] = [columns[b][j], columns[a][i]];
+            if (spread() < before - 1e-9) improved = true;
+            else [columns[a][i], columns[b][j]] = [columns[b][j], columns[a][i]];
+          }
+        }
+      }
+    }
+  }
   return columns;
 }
 
