@@ -1,33 +1,31 @@
 @use "abstracts" as *;
 
 $side: clamp(#{$space-6}, 5.5vw, #{$navbar-inset + $space-10}); // margen lateral del sitio
-$media-width: 42%; // ancho de la foto fija (desktop); igual que data-nav-split
+$media-width: 42%; // ancho de la foto fija (desktop)
 
 // ─────────────────────────────────────────────
-// 1. Bloque verde (como eventos en el home): lo esencial + contacto directo
+// 2. Bloque verde (como eventos en el home), después del formulario y a
+//    pantalla completa: contacto directo arriba de todo + lo esencial
 // ─────────────────────────────────────────────
 .essentials {
-  padding: calc(#{$navbar-height-mobile} + #{$space-16}) $space-5 $space-12;
+  min-height: 100svh;
+  padding: calc(#{$navbar-height-mobile} + #{$space-8}) $space-5 $space-16;
   background-color: $forest;
   color: $butter;
 
   @include mq(lg) {
-    padding: calc(#{$navbar-height} + #{$space-24}) $side $space-16;
+    padding: calc(#{$navbar-height} + #{$space-8}) $side $space-20;
   }
-}
-
-// Antetítulo chico, sin línea (como en el home)
-.kicker {
-  @include eyebrow;
-  @include enter(100ms);
-  margin-bottom: $space-6;
-  color: rgba($butter, 0.75);
 }
 
 // Títulos en Italiana (clase desde la página), con los tamaños del home.
 // Italiana no tiene itálica: las palabras entre *asteriscos* van rectas.
+// El título entra al llegar al bloque
+.essentialsHead {
+  @include reveal-children;
+}
+
 .essentialsTitle {
-  @include enter(200ms);
   font-family: $font-heading;
   font-weight: $weight-regular;
   font-size: clamp(34px, 9vw, 44px);
@@ -52,7 +50,7 @@ $media-width: 42%; // ancho de la foto fija (desktop); igual que data-nav-split
 
   @include mq(lg) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    margin-top: $space-16;
+    margin-top: $space-20;
   }
 
   @include reveal-children(140ms, 4);
@@ -105,14 +103,15 @@ $media-width: 42%; // ancho de la foto fija (desktop); igual que data-nav-split
   color: rgba($butter, 0.75);
 }
 
-// "¿Preferís hablar directo?" + WhatsApp / Correo
+// "¿Preferís hablar directo?" + WhatsApp / Correo, arriba de todo
 .contact {
   display: flex;
   flex-direction: column;
   gap: $space-6;
-  margin-top: $space-16;
-  padding-top: $space-10;
-  border-top: $border-width solid rgba($butter, 0.25);
+  // Bien separado del título de abajo
+  margin-bottom: $space-16;
+  padding-bottom: $space-12;
+  border-bottom: $border-width solid rgba($butter, 0.25);
 
   @include mq(md) {
     flex-direction: row;
@@ -121,7 +120,8 @@ $media-width: 42%; // ancho de la foto fija (desktop); igual que data-nav-split
   }
 
   @include mq(lg) {
-    margin-top: $space-20;
+    margin-bottom: $space-24;
+    padding-bottom: $space-16;
   }
 
   @include reveal-children(150ms, 2);
@@ -163,7 +163,7 @@ $media-width: 42%; // ancho de la foto fija (desktop); igual que data-nav-split
 }
 
 // ─────────────────────────────────────────────
-// 2. Foto fija | formulario que se scrollea
+// 1. Foto fija | formulario que se scrollea
 // ─────────────────────────────────────────────
 .split {
   @include mq(lg) {
@@ -180,12 +180,16 @@ $media-width: 42%; // ancho de la foto fija (desktop); igual que data-nav-split
   overflow: hidden;
   color: $butter;
 
-  // Degradé para que el texto se lea sobre la foto
+  // Degradés para que se lea lo que va encima de la foto: abajo el título;
+  // arriba, la navbar (sus links van claros de este lado y el cielo del
+  // atardecer es casi blanco)
   &::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(0deg, rgba(#000, 0.55) 0%, rgba(#000, 0.2) 40%, rgba(#000, 0) 65%);
+    background:
+      linear-gradient(180deg, rgba(#000, 0.45) 0, rgba(#000, 0.18) 120px, rgba(#000, 0) 220px),
+      linear-gradient(0deg, rgba(#000, 0.55) 0%, rgba(#000, 0.2) 40%, rgba(#000, 0) 65%);
     pointer-events: none;
   }
 

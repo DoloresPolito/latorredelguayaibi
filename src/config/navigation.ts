@@ -6,6 +6,7 @@ export const NAV_LINKS = [
   { key: "eventos", href: "/eventos" },
   { key: "entorno", href: "/entorno" },
   { key: "historia", href: "/nuestra-historia" },
+  { key: "comoLlegar", href: "/como-llegar" },
   // Mismo destino que el botón de consultar disponibilidad. No se marca como
   // sección actual: en reservas no se está "en Contacto"
   { key: "contacto", href: "/reservas", markCurrent: false },

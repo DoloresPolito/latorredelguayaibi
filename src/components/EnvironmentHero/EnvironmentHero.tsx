@@ -28,7 +28,7 @@ export default function EnvironmentHero({
   id = "entorno",
 }: EnvironmentHeroProps) {
   return (
-    <section id={id} className={styles.hero} aria-labelledby={`${id}-title`} data-nav-theme="dark" data-nav-glass>
+    <section id={id} className={styles.hero} aria-labelledby={`${id}-title`} data-nav-theme="dark">
       <div className={styles.media}>
         {photo && (
           <Image
@@ -57,5 +57,18 @@ export default function EnvironmentHero({
         <ChevronDown size={18} strokeWidth={1.5} aria-hidden="true" />
       </a>
     </section>
+  );
+}
+
+/**
+ * Lugar del hero mientras se cargan las fotos (Suspense en la página): mismo
+ * alto y fondo verde, así el texto de abajo no salta y la navbar ya sabe
+ * que arranca sobre una sección oscura.
+ */
+export function EnvironmentHeroPlaceholder() {
+  return (
+    <div className={styles.hero} data-nav-theme="dark" aria-hidden="true">
+      <div className={styles.media} />
+    </div>
   );
 }

@@ -20,6 +20,9 @@ export const en: Dictionary = {
     historiaTitle: "Our story — La Torre del Guayaibí",
     historiaDescription:
       "A tower of stone and wood, built by hand in the Corrientes countryside, by a family that has always known how to welcome.",
+    comoLlegarTitle: "Getting here — La Torre del Guayaibí",
+    comoLlegarDescription:
+      "Where La Torre del Guayaibí is: in the countryside, a few kilometres from Mercedes, Corrientes. Map and directions.",
   },
 
   nav: {
@@ -31,6 +34,7 @@ export const en: Dictionary = {
       eventos: "Events",
       entorno: "Surroundings",
       historia: "Our story",
+      comoLlegar: "Getting here",
       contacto: "Contact",
     },
     cta: "Check availability",
@@ -292,7 +296,6 @@ export const en: Dictionary = {
     whatsappButton: "WhatsApp",
     emailButton: "Email",
     whatsappGreeting: "Hello! I'd like to make an enquiry.",
-    eyebrow: "Enquiries",
     titleLine1: "Your next",
     titleLine2: "stay *awaits.*",
     imageAlt: "Golden sunset over the pool, with eucalyptus trees silhouetted against the sun, sun loungers and the open countryside",
@@ -509,5 +512,18 @@ export const en: Dictionary = {
     text: "The page you're looking for doesn't exist or has moved. Head back home or keep exploring La Torre.",
     home: "Back to home",
     rooms: "See the rooms",
+  },
+
+  comoLlegar: {
+    title: "Getting here",
+    text: "La Torre lies just outside Mercedes, Corrientes, on the way to the Iberá Wetlands. Use the “Get directions” button on the map to open the route in Google Maps.",
+    map: {
+      ariaLabel: "Map showing the location of La Torre del Guayaibí",
+      directions: "Get directions",
+      copyCoords: "Copy coordinates",
+      copied: "Copied!",
+      zoomIn: "Zoom in",
+      zoomOut: "Zoom out",
+    },
   },
 };

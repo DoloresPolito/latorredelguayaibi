@@ -1,0 +1,63 @@
+@use "abstracts" as *;
+
+// Fondo crema, encabezado centrado y el mapa debajo, a lo ancho del contenedor
+.section {
+  padding-block: calc(#{$navbar-height-mobile} + #{$space-8}) $space-16;
+  background-color: $color-background;
+  color: $forest;
+
+  @include mq(lg) {
+    padding-block: calc(#{$navbar-height} + #{$space-12}) $space-24;
+  }
+}
+
+.header {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.title {
+  @include enter(100ms);
+  max-width: 16em;
+  font-family: $font-heading;
+  font-weight: $weight-regular;
+  font-size: clamp(34px, 9vw, 44px);
+  line-height: 1.1;
+  color: $forest;
+
+  @include mq(lg) {
+    font-size: clamp(44px, 4vw, 64px);
+  }
+}
+
+.text {
+  @include enter(300ms);
+  max-width: 32em;
+  margin-top: $space-6;
+  font-family: $font-ui;
+  font-size: 16px;
+  line-height: 1.7;
+  color: rgba($forest, 0.8);
+
+  @include mq(lg) {
+    font-size: 17px;
+  }
+}
+
+.mapWrap {
+  @include container;
+  @include enter(400ms);
+  margin-top: $space-8;
+
+  @include mq(lg) {
+    margin-top: $space-10;
+  }
+}
+
+// Títulos en Italiana, como el resto de la web (al final para ganar)
+.title {
+  @include title-italiana;
+}

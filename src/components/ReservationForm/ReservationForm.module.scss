@@ -8,16 +8,16 @@
   flex-direction: column;
 }
 
+// Sin línea entre pasos: cada paso ya termina en una línea propia (resumen
+// de fechas, contadores) y sin los títulos quedaban dos líneas seguidas
 .step {
   min-width: 0;
   padding-block: $space-10;
   border: 0;
-  border-top: $border-width solid $color-border;
 
   // first-of-type (no first-child): arriba puede ir la suite elegida
   &:first-of-type {
     padding-top: 0;
-    border-top: 0;
   }
 }
 
@@ -83,32 +83,9 @@
 // ─────────────────────────────────────────────
 // El legend de un fieldset se monta sobre su borde: flotándolo vuelve al flujo
 // normal, debajo de la línea divisoria
+// Nombre del paso: solo para lectores de pantalla
 .stepTitle {
-  float: left;
-  width: 100%;
-  display: flex;
-  align-items: baseline;
-  gap: $space-4;
-  margin-bottom: $space-6;
-  font-family: $font-ui;
-  font-weight: $weight-regular;
-  font-size: 11px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: $color-heading;
-}
-
-// Número del paso en Italiana y verde
-.stepNumber {
-  font-family: $font-title;
-  font-style: normal;
-  font-size: 24px;
-  letter-spacing: 0;
-  color: $forest;
-}
-
-.stepTitle + * {
-  clear: both;
+  @include visually-hidden;
 }
 
 // Etiqueta chica de cada campo (como "LLEGADA", "NOMBRE Y APELLIDO")

@@ -23,7 +23,7 @@ export default async function Home() {
   return (
     <PageTransition>
       <Opening image={heroImage} />
-      <Navbar lang={lang} t={t.nav} />
+      <Navbar lang={lang} t={t.nav} start="glass" />
       <main id="top">
         {/* "Telón" (como vesuvio.it): el panel de bienvenida sube por encima
             del hero y la foto a todo el ancho sube por encima del panel */}

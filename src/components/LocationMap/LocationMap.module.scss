@@ -1,0 +1,285 @@
+@use "abstracts" as *;
+
+// Mapa "dibujado" (versión React de public/mapa.html): base gris entintada
+// sobre papel crema, trazo levemente irregular y grano de papel.
+// Los elementos que arma Leaflet se alcanzan con :global(.leaflet-…).
+
+$ink: $forest;
+$ink-soft: $muted-gray;
+$line: rgba($ink, 0.16);
+
+.map {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  font-family: $font-ui;
+  color: $ink;
+  background: $cream;
+  // Recuadro suave
+  border: $border-width solid rgba($ink, 0.12);
+
+  // Papel: tono crema + grano, por encima de los tiles y debajo de pines y controles
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+
+  &::before {
+    z-index: 440;
+    background: $cream;
+    opacity: 0.85;
+  }
+
+  &::after {
+    z-index: 441;
+    opacity: 0.5;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45  0 0 0 0 .4  0 0 0 0 .32  0 0 0 .28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+.defs {
+  position: absolute;
+}
+
+.canvas {
+  height: clamp(420px, 62vh, 620px);
+  background: $cream;
+  font-family: inherit;
+}
+
+// Base: grises → tinta sobre papel
+.baseLayer {
+  filter: grayscale(1) contrast(1.3) brightness(1.03) contrast(0.254) brightness(1.595);
+}
+
+.roadsLayer {
+  filter: grayscale(1) brightness(0.9) sepia(0.5) saturate(0.7);
+  opacity: 0.18;
+}
+
+.sketch :global(.leaflet-tile-pane) {
+  filter: url(#tg-trazo);
+}
+
+// ─────────────────────────────────────────────
+// Pin del hotel
+// ─────────────────────────────────────────────
+.pin {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  transform: translate(-32px, -70px);
+}
+
+.pinBubble {
+  position: absolute;
+  left: 4px;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: $cream;
+  box-shadow:
+    0 8px 22px -6px rgba($ink, 0.35),
+    0 0 0 6px rgba($cream, 0.55);
+}
+
+// La torre, con el mismo SVG del logo usado como máscara
+.pinLogo {
+  width: 40px;
+  aspect-ratio: 670 / 421;
+  background-color: #000;
+  mask: url("/logos/logo-negro.svg") center / contain no-repeat;
+}
+
+.pinTip {
+  position: absolute;
+  left: 27px;
+  top: 50px;
+  width: 10px;
+  height: 10px;
+  background: $cream;
+  transform: rotate(45deg);
+  box-shadow: 3px 3px 6px -3px rgba($ink, 0.3);
+}
+
+.pinName {
+  position: absolute;
+  left: 50%;
+  top: 72px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-weight: $weight-medium;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: $ink;
+  text-shadow: 0 0 4px $cream, 0 0 4px $cream, 0 0 4px $cream;
+}
+
+// ─────────────────────────────────────────────
+// Nombres de lugares
+// ─────────────────────────────────────────────
+.place {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  font-family: $font-ui;
+  font-weight: $weight-regular;
+  line-height: 1;
+  color: $ink-soft;
+  text-shadow: 0 0 4px $cream, 0 0 4px $cream, 0 0 6px $cream;
+}
+
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: $ink-soft;
+}
+
+.city {
+  font-size: 16px;
+  color: $ink;
+}
+
+.town {
+  font-size: 13px;
+}
+
+.area {
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.8;
+
+  .dot {
+    display: none;
+  }
+}
+
+// ─────────────────────────────────────────────
+// Botones de abajo
+// ─────────────────────────────────────────────
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid $line;
+  background: transparent;
+  color: $ink !important;
+  text-decoration: none;
+  font: inherit;
+  font-weight: $weight-regular;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color $transition-default,
+    background $transition-default;
+
+  &:hover {
+    border-color: rgba($ink, 0.45);
+  }
+
+  &:focus-visible {
+    outline: 1px solid $ink;
+    outline-offset: 3px;
+  }
+
+  svg {
+    flex: none;
+    opacity: 0.8;
+  }
+}
+
+// Botón principal (Cómo llegar): un poco más marcado
+.btnStrong {
+  border-color: rgba($ink, 0.45);
+  background: rgba($ink, 0.05);
+}
+
+.controls {
+  position: absolute;
+  z-index: 500;
+  left: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  .btn {
+    background: rgba($cream, 0.92);
+    backdrop-filter: blur(2px);
+  }
+
+  .btnStrong {
+    background: linear-gradient(rgba($ink, 0.05), rgba($ink, 0.05)), rgba($cream, 0.92);
+  }
+
+  @include mq-down(sm) {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+
+    .btn {
+      flex: 1;
+      padding: 0 10px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+    }
+  }
+}
+
+// ─────────────────────────────────────────────
+// Leaflet: tipografía, zoom y atribución
+// ─────────────────────────────────────────────
+.map :global(.leaflet-container) {
+  font-family: inherit;
+}
+
+.map :global(.leaflet-bar) {
+  border: 1px solid $line !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.map :global(.leaflet-bar a) {
+  width: 38px !important;
+  height: 38px !important;
+  line-height: 38px !important;
+  border-color: $line !important;
+  border-radius: 0 !important;
+  background: rgba($cream, 0.92);
+  color: $ink-soft;
+  font-size: 18px;
+  font-weight: $weight-light;
+}
+
+.map :global(.leaflet-bar a:hover) {
+  background: $cream;
+  color: $ink;
+}
+
+.map :global(.leaflet-control-attribution) {
+  background: rgba($cream, 0.8) !important;
+  color: $ink-soft;
+  font-size: 10px;
+}
+
+.map :global(.leaflet-control-attribution a) {
+  color: $ink-soft;
+}

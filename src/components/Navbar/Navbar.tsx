@@ -23,6 +23,14 @@ import styles from "./Navbar.module.scss";
 type NavbarProps = {
   lang: Locale;
   t: Dictionary["nav"];
+  /**
+   * Sobre qué arranca la página (lo primero que queda detrás de la barra).
+   * La barra ya se dibuja así desde el servidor; si no, aparecía en su
+   * versión por defecto y un instante después cambiaba (un pestañeo).
+   * glass: hero de foto (home, eventos) · dark: sección oscura · split:
+   * foto | formulario (reservas).
+   */
+  start?: "glass" | "dark" | "split";
 };
 
 /**
@@ -38,14 +46,18 @@ function visibleRect(section: Element) {
   return { top: Math.max(r.top, c.top), bottom: Math.min(r.bottom, c.bottom) };
 }
 
-export default function Navbar({ lang, t }: NavbarProps) {
+export default function Navbar({ lang, t, start }: NavbarProps) {
   const ref = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const wasOpen = useRef(false);
-  const [isOnDark, setIsOnDark] = useState(false);
-  const [isOnSplit, setIsOnSplit] = useState(false);
-  const [isOnGlass, setIsOnGlass] = useState(false);
+  const [isOnDark, setIsOnDark] = useState(start === "glass" || start === "dark");
+  const [isOnSplit, setIsOnSplit] = useState(start === "split");
+  const [isOnGlass, setIsOnGlass] = useState(start === "glass");
+  // Hasta mirar por primera vez qué hay detrás, los cambios de color van sin
+  // animación (p. ej. al recargar a mitad de página): si no, se veía un
+  // fundido raro al cargar
+  const [settled, setSettled] = useState(false);
   const pathname = usePathname();
   // El menú guarda en qué página se abrió: al llegar a otra queda cerrado
   // solo. Así, al elegir una sección, el menú tapa la página vieja hasta que
@@ -57,51 +69,71 @@ export default function Navbar({ lang, t }: NavbarProps) {
 
   // En cada scroll: cuánto se achica el logo y sobre qué fondo está la barra
   // (oscuro, foto, sección partida)
-  useScrollFrame(ref, (el) => {
+  const updateBar = (el: HTMLElement) => {
     // Achique del logo: 0 arriba de todo → 1 a los 240px de
     // scroll, con una curva suave. Lo usa el CSS como --shrink.
     const t = Math.min(1, window.scrollY / 240);
     el.style.setProperty("--shrink", (t * t * (3 - 2 * t)).toFixed(4));
 
-    // ¿La barra está sobre una sección oscura? (marcadas con data-nav-theme="dark")
+    // ¿La barra está sobre alguna sección que coincide con el selector?
     const rect = el.getBoundingClientRect();
     const y = rect.top + rect.height / 2;
-    setIsOnDark(
-      Array.from(document.querySelectorAll('[data-nav-theme="dark"]')).some((section) => {
+    const isOver = (selector: string) =>
+      Array.from(document.querySelectorAll(selector)).some((section) => {
         const r = visibleRect(section);
         return r.top <= y && r.bottom >= y;
-      }),
-    );
-    // ¿Sobre una foto oscurecida (data-nav-glass)? Pastilla de vidrio claro
-    // en vez de la verde oscura
-    setIsOnGlass(
-      Array.from(document.querySelectorAll("[data-nav-glass]")).some((section) => {
-        const r = visibleRect(section);
-        return r.top <= y && r.bottom >= y;
-      }),
-    );
+      });
 
-    // ¿Está sobre una sección partida en oscuro | claro? (data-nav-split =
-    // dónde cae el corte, de 0 a 1 del ancho; solo desde lg, en mobile el
-    // corte es horizontal). La pastilla pasa a vidrio transparente y cada
-    // link / el isotipo toma el color según el lado del corte en que queda.
-    const split = Array.from(document.querySelectorAll<HTMLElement>("[data-nav-split]")).find(
-      (section) => {
-        const r = visibleRect(section);
-        return r.top <= y && r.bottom >= y;
-      },
-    );
-    let splitX = -1;
-    if (split && window.matchMedia("(min-width: 1024px)").matches) {
-      const r = split.getBoundingClientRect();
-      splitX = r.left + r.width * Number(split.dataset.navSplit);
-    }
-    setIsOnSplit(splitX >= 0);
-    el.querySelectorAll<HTMLElement>("[data-split-target]").forEach((node) => {
-      const b = node.getBoundingClientRect();
-      node.toggleAttribute("data-over-dark", splitX >= 0 && b.left + b.width / 2 < splitX);
+    // Sección oscura (data-nav-theme="dark"): links, logo y botón en crema
+    setIsOnDark(isOver('[data-nav-theme="dark"]'));
+    // Hero del home y de eventos (data-nav-glass): pastilla de vidrio claro
+    // y botón crema en vez de los verdes
+    setIsOnGlass(isOver("[data-nav-glass]"));
+
+    // ¿Está sobre una sección partida en foto | claro (data-nav-split)? Solo
+    // desde lg; en mobile la foto va arriba. El logo va en el verde de la
+    // pastilla (ver .onSplit en el CSS).
+    setIsOnSplit(isOver("[data-nav-split]") && window.matchMedia("(min-width: 1024px)").matches);
+  };
+  useScrollFrame(ref, updateBar);
+
+  // useScrollFrame ya miró una vez al montar; dos cuadros después se
+  // habilitan las animaciones de color
+  useEffect(() => {
+    let second = 0;
+    const first = requestAnimationFrame(() => {
+      second = requestAnimationFrame(() => setSettled(true));
     });
+    return () => {
+      cancelAnimationFrame(first);
+      cancelAnimationFrame(second);
+    };
+  }, []);
+
+  // Algunas secciones llegan después que la barra (p. ej. la foto de Entorno,
+  // que se carga aparte): al cambiar el contenido de la página, se vuelve a
+  // mirar qué hay detrás, sin esperar al primer scroll
+  const updateBarRef = useRef(updateBar);
+  useEffect(() => {
+    updateBarRef.current = updateBar;
   });
+  useEffect(() => {
+    const main = document.querySelector("main");
+    if (!main) return;
+    let frame = 0;
+    const observer = new MutationObserver(() => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        if (ref.current) updateBarRef.current(ref.current);
+      });
+    });
+    observer.observe(main, { childList: true, subtree: true });
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [pathname]);
 
   // Con el menú abierto se frena el scroll. Se bloquea en <html> y no en
   // <body>: si el body pasa a tener su propio scroll, la barra sticky se va.
@@ -181,14 +213,20 @@ export default function Navbar({ lang, t }: NavbarProps) {
   return (
     <header
       ref={ref}
-      className={[styles.header, isOnDark && styles.onDark, isOnSplit && styles.onSplit, isOnGlass && styles.onGlass]
+      className={[
+        styles.header,
+        !settled && styles.settling,
+        isOnDark && styles.onDark,
+        isOnSplit && styles.onSplit,
+        isOnGlass && styles.onGlass,
+      ]
         .filter(Boolean)
         .join(" ")}
       // Queda quieta durante la transición entre páginas (_page-transitions.scss)
       style={{ viewTransitionName: "site-header" }}
     >
       <nav className={styles.bar} aria-label={t.ariaLabel}>
-        <Link href={href("/")} className={styles.brand} aria-label={t.home} onClick={closeIfHere(href("/"))} data-split-target>
+        <Link href={href("/")} className={styles.brand} aria-label={t.home} onClick={closeIfHere(href("/"))}>
           <Logo className={styles.logoMark} />
         </Link>
 
@@ -199,7 +237,6 @@ export default function Navbar({ lang, t }: NavbarProps) {
                 href={href(link.href)}
                 className={styles.link}
                 aria-current={isCurrent(link) ? "page" : undefined}
-                data-split-target
               >
                 {t.links[link.key]}
               </Link>

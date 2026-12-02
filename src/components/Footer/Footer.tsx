@@ -16,12 +16,9 @@ type FooterProps = {
   nav: Dictionary["nav"];
 };
 
-function Label({ n, children }: { n: number; children: string }) {
+function Label({ children }: { children: string }) {
   return (
     <p className={styles.label}>
-      <span className={styles.chip} aria-hidden="true">
-        {n}
-      </span>
       <span className={styles.chip}>{children}</span>
     </p>
   );
@@ -37,7 +34,7 @@ export default function Footer({ lang, t, nav }: FooterProps) {
       <div className={styles.content}>
         <div className={styles.columns}>
           <nav className={styles.column} aria-label={t.menu}>
-            <Label n={1}>{t.menu}</Label>
+            <Label>{t.menu}</Label>
             <ul className={styles.list}>
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
@@ -50,7 +47,7 @@ export default function Footer({ lang, t, nav }: FooterProps) {
           </nav>
 
           <div className={styles.column}>
-            <Label n={2}>{t.socials}</Label>
+            <Label>{t.socials}</Label>
             <ul className={styles.list}>
               {socialLinks.map(({ key, url }) => (
                 <li key={key}>
@@ -68,7 +65,7 @@ export default function Footer({ lang, t, nav }: FooterProps) {
           </div>
 
           <div className={`${styles.column} ${styles.end}`}>
-            <Label n={3}>{t.contact}</Label>
+            <Label>{t.contact}</Label>
             <ul className={styles.list}>
               <li>
                 <a href={`mailto:${SITE.email}`} className={styles.link}>

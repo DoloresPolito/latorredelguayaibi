@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
-import EnvironmentHero from "@/components/EnvironmentHero/EnvironmentHero";
+import EnvironmentHero, { EnvironmentHeroPlaceholder } from "@/components/EnvironmentHero/EnvironmentHero";
 import EnvironmentColumns from "@/components/EnvironmentColumns/EnvironmentColumns";
 import QuietText from "@/components/QuietText/QuietText";
 import EventsCta from "@/components/EventsCta/EventsCta";
@@ -29,9 +29,9 @@ export default async function EntornoPage() {
 
   return (
     <PageTransition>
-      <Navbar lang={lang} t={t.nav} />
+      <Navbar lang={lang} t={t.nav} start="dark" />
       <main id="top">
-        <Suspense>
+        <Suspense fallback={<EnvironmentHeroPlaceholder />}>
           <HeroPhoto e={e} />
         </Suspense>
         <QuietText id="entorno-texto" t={e.quietText} compact />

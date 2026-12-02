@@ -28,16 +28,12 @@ type ReservationFormProps = {
   roomNames: Record<string, string>;
 };
 
-/** Encabezado de cada paso: número en itálica y título en versalitas */
-function StepTitle({ n, children }: { n: number; children: ReactNode }) {
-  return (
-    <legend className={styles.stepTitle}>
-      <span className={styles.stepNumber} aria-hidden="true">
-        {String(n).padStart(2, "0")}
-      </span>
-      {children}
-    </legend>
-  );
+/**
+ * Nombre de cada paso ("Elegí tus fechas", etc.). No se ve: queda solo para
+ * lectores de pantalla, que anuncian a qué grupo pertenece cada campo.
+ */
+function StepTitle({ children }: { children: ReactNode }) {
+  return <legend className={styles.stepTitle}>{children}</legend>;
 }
 
 export default function ReservationForm({ lang, t, roomNames }: ReservationFormProps) {
@@ -224,7 +220,7 @@ export default function ReservationForm({ lang, t, roomNames }: ReservationFormP
 
       {/* ─── 01. Fechas ─── */}
       <fieldset className={styles.step}>
-        <StepTitle n={1}>{t.step1}</StepTitle>
+        <StepTitle>{t.step1}</StepTitle>
 
         <div className={styles.dates} {...errorProps("dates")} tabIndex={-1}>
           <Calendar
@@ -259,7 +255,7 @@ export default function ReservationForm({ lang, t, roomNames }: ReservationFormP
 
       {/* ─── 02. Huéspedes y habitaciones ─── */}
       <fieldset className={styles.step}>
-        <StepTitle n={2}>{t.step2}</StepTitle>
+        <StepTitle>{t.step2}</StepTitle>
         <div className={styles.counters}>
           {stepper("guests", guests, setGuests, MAX_GUESTS, t.guests, t.guestsHint)}
           {stepper("rooms", rooms, setRooms, MAX_ROOMS, t.rooms, t.roomsHint)}
@@ -268,7 +264,7 @@ export default function ReservationForm({ lang, t, roomNames }: ReservationFormP
 
       {/* ─── 03. Datos ─── */}
       <fieldset className={styles.step}>
-        <StepTitle n={3}>{t.step3}</StepTitle>
+        <StepTitle>{t.step3}</StepTitle>
 
         <div className={styles.grid}>
           <div className={`${styles.field} ${styles.full}`}>

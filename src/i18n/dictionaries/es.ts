@@ -21,6 +21,9 @@ export const es = {
     historiaTitle: "Nuestra historia — La Torre del Guayaibí",
     historiaDescription:
       "Una torre de piedra y madera, levantada a mano en medio del campo correntino, por una familia que siempre supo recibir.",
+    comoLlegarTitle: "Cómo llegar — La Torre del Guayaibí",
+    comoLlegarDescription:
+      "Dónde está La Torre del Guayaibí: en el campo, a pocos kilómetros de Mercedes, Corrientes. Mapa y cómo llegar.",
   },
 
   nav: {
@@ -32,6 +35,7 @@ export const es = {
       eventos: "Eventos",
       entorno: "Entorno",
       historia: "Nuestra historia",
+      comoLlegar: "Cómo llegar",
       contacto: "Contacto",
     },
     cta: "Consultar disponibilidad",
@@ -282,7 +286,7 @@ export const es = {
   },
 
   reservas: {
-    // Bloque verde de arriba. Entre *asteriscos*: palabras destacadas (en Italiana van rectas).
+    // Bloque verde (al final). Entre *asteriscos*: palabras destacadas (en Italiana van rectas).
     benefitsTitle: "Una estadía con *todo lo esencial.*",
     benefits: {
       rooms: {
@@ -307,8 +311,7 @@ export const es = {
     whatsappButton: "WhatsApp",
     emailButton: "Correo",
     whatsappGreeting: "Hola! Quisiera hacer una consulta.",
-    // Título chico de arriba (con línea); foto fija y columna del formulario
-    eyebrow: "Consultas",
+    // Foto fija y columna del formulario
     titleLine1: "Tu próxima",
     titleLine2: "estadía *te espera.*",
     imageAlt: "Atardecer dorado sobre la pileta, con eucaliptos recortados contra el sol, reposeras y el campo abierto",
@@ -530,6 +533,20 @@ export const es = {
     text: "La página que buscás no existe o cambió de lugar. Volvé al inicio o seguí recorriendo La Torre.",
     home: "Volver al inicio",
     rooms: "Ver habitaciones",
+  },
+
+  // Página Cómo llegar: encabezado y mapa (LocationMap)
+  comoLlegar: {
+    title: "Cómo llegar",
+    text: "La Torre está en las afueras de Mercedes, Corrientes, camino a los Esteros del Iberá. Con el botón «Cómo llegar» del mapa abrís la ruta en Google Maps.",
+    map: {
+      ariaLabel: "Mapa con la ubicación de La Torre del Guayaibí",
+      directions: "Cómo llegar",
+      copyCoords: "Copiar coordenadas",
+      copied: "¡Copiadas!",
+      zoomIn: "Acercar",
+      zoomOut: "Alejar",
+    },
   },
 };
 

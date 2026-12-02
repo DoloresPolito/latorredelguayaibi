@@ -92,10 +92,18 @@
   }
 }
 
+// Al cargar, hasta saber qué hay detrás de la barra: colores sin animación
+.settling,
+.settling * {
+  transition: none !important;
+}
+
 // ─────────────────────────────────────────────
 // Links desktop
 // ─────────────────────────────────────────────
-// Pastilla de vidrio con los links
+// Pastilla con los links. Hay dos versiones: verde oscura con letras crema
+// (esta, en todo el sitio) y vidrio claro con letras crema (.onGlass, solo
+// sobre el hero del home y de eventos)
 .links {
   display: none;
 
@@ -106,7 +114,8 @@
     margin-left: auto;
     padding-inline: $space-2;
     border-radius: 6px;
-    background-color: rgba($color-background, 0.6);
+    // Casi opaca: sobre el crema, más transparente se veía gris
+    background-color: rgba($forest, 0.88);
     backdrop-filter: blur(24px) saturate(140%);
     transition:
       background-color 500ms ease,
@@ -123,7 +132,7 @@
   font-size: 15px;
   letter-spacing: -0.005em;
   white-space: nowrap;
-  color: $color-heading;
+  color: $butter;
   transition:
     background-color 500ms ease,
     color 500ms ease;
@@ -151,8 +160,11 @@
     transform: scaleX(1);
   }
 
+  // Contorno de foco en crema: el verde no se vería sobre la pastilla
   &:focus-visible {
     @include focus-ring;
+    outline-color: $butter;
+    outline-offset: -2px;
   }
 }
 
@@ -233,6 +245,7 @@
 // ─────────────────────────────────────────────
 // Botón de disponibilidad. En mobile se oculta (está en el menú). Mismo
 // tamaño de letra que los links (15px); en desktop, mismo alto que la pastilla.
+// Botón verde como la pastilla; claro (crema) solo sobre el hero (.onGlass)
 .cta {
   @include btn-base;
   @include btn-solid($fg: $butter);
@@ -550,38 +563,14 @@ $drawer-duration: 650ms;
     }
   }
 
-  // Sobre fondo oscuro: pastilla oscura translúcida con texto crema, con
-  // cuerpo suficiente para leerse también cuando pasa sobre una foto clara
-  .onDark .links {
-    background-color: rgba($forest, 0.7);
-  }
-
-  .onDark .link {
-    color: $butter;
-  }
-
-  // Sobre una foto oscurecida (data-nav-glass, p. ej. el hero): vidrio claro
-  // y desenfocado en vez de la pastilla verde oscura
+  // Sobre el hero del home y de eventos (data-nav-glass): vidrio claro y
+  // desenfocado en vez de la pastilla verde, y el botón en crema
   .onGlass .links {
     background-color: rgba($butter, 0.26);
     backdrop-filter: blur(24px) saturate(140%);
   }
 
-  // Sobre una sección partida en oscuro | claro (data-nav-split, p. ej.
-  // reservas): vidrio casi transparente para que se vea el fondo desenfocado,
-  // y cada link en crema o marrón según el lado del corte
-  .onSplit .links {
-    background-color: rgba($color-background, 0.14);
-    backdrop-filter: blur(32px) saturate(150%);
-  }
-
-  .onSplit .link[data-over-dark],
-  .onSplit .brand[data-over-dark] > * {
-    color: $butter;
-  }
-
-  // Sobre fondo oscuro, el botón pasa a crema para seguir destacándose
-  .onDark .cta {
+  .onGlass .cta {
     background-color: $butter;
     color: $color-heading;
 
@@ -589,5 +578,12 @@ $drawer-duration: 650ms;
       background-color: $butter-hover;
       color: $color-heading;
     }
+  }
+
+  // Sobre la sección partida foto | claro de reservas (data-nav-split): el
+  // logo va en el mismo verde de la pastilla (al llegar al bloque verde,
+  // .onDark lo pasa a crema)
+  .onSplit .brand > * {
+    color: $forest;
   }
 }

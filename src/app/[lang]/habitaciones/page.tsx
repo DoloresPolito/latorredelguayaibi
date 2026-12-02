@@ -15,7 +15,7 @@ export default async function HabitacionesPage() {
 
   return (
     <PageTransition>
-      <Navbar lang={lang} t={t.nav} />
+      <Navbar lang={lang} t={t.nav} start="dark" />
       <main id="top">
         <RoomsList lang={lang} intro={t.habitaciones.intro} t={t.habitaciones.list} rooms={t.habitaciones.rooms} />
       </main>

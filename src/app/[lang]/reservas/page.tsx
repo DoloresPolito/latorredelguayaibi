@@ -23,9 +23,10 @@ const BENEFITS: (keyof Dictionary["reservas"]["benefits"])[] = ["rooms", "breakf
 
 /**
  * Consultas de disponibilidad:
- * 1. Bloque verde: lo esencial de la estadía (4 puntos) y contacto directo.
- * 2. Foto fija a la izquierda con el título; a la derecha, el formulario que
+ * 1. Foto fija a la izquierda con el título; a la derecha, el formulario que
  *    se scrollea (en mobile: foto arriba y formulario debajo).
+ * 2. Al terminar el formulario, bloque verde a pantalla completa: contacto
+ *    directo y lo esencial de la estadía (4 puntos).
  */
 export default async function ReservasPage() {
   const [lang, t] = await Promise.all([getLocale(), getDictionary()]);
@@ -33,47 +34,11 @@ export default async function ReservasPage() {
 
   return (
     <PageTransition>
-      <Navbar lang={lang} t={t.nav} />
+      <Navbar lang={lang} t={t.nav} start="split" />
       <main>
-        <section className={styles.essentials} data-nav-theme="dark" aria-labelledby="esencial-title">
-          <p className={styles.kicker}>{r.eyebrow}</p>
-          <h2 id="esencial-title" className={styles.essentialsTitle}>
-            {emphasis(r.benefitsTitle)}
-          </h2>
-
-          <Reveal as="ul" className={styles.benefits} threshold={0.2}>
-            {BENEFITS.map((key, i) => (
-              <li key={key} className={styles.benefit}>
-                <span className={styles.benefitNumber} aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className={styles.benefitTitle}>{r.benefits[key].title}</h3>
-                <p className={styles.benefitText}>{r.benefits[key].text}</p>
-              </li>
-            ))}
-          </Reveal>
-
-          <Reveal className={styles.contact} threshold={0.3}>
-            <div>
-              <h2 className={styles.contactTitle}>{r.contactTitle}</h2>
-              <p className={styles.contactText}>{r.contactText}</p>
-            </div>
-            <div className={styles.contactLinks}>
-              <a href={whatsappUrl(r.whatsappGreeting)} target="_blank" rel="noopener noreferrer">
-                {r.whatsappButton}
-                <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
-              </a>
-              <a href={`mailto:${SITE.email}`}>
-                {r.emailButton}
-                <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
-              </a>
-            </div>
-          </Reveal>
-        </section>
-
-        {/* data-nav-split: en desktop la barra toma color según el lado (foto | formulario) */}
-        <div className={styles.split} data-nav-split="0.42">
-          <div className={styles.media}>
+        <div className={styles.split}>
+          {/* data-nav-split: en desktop el logo va en el verde de la pastilla */}
+          <div className={styles.media} data-nav-split>
             <div className={styles.imageLayer}>
               <Image
                 src="/images/atardecer.png"
@@ -104,6 +69,44 @@ export default async function ReservasPage() {
             </Suspense>
           </section>
         </div>
+
+        {/* Al terminar el formulario: bloque verde a pantalla completa */}
+        <section className={styles.essentials} data-nav-theme="dark" aria-labelledby="esencial-title">
+          <Reveal className={styles.contact} threshold={0.3}>
+            <div>
+              <h2 className={styles.contactTitle}>{r.contactTitle}</h2>
+              <p className={styles.contactText}>{r.contactText}</p>
+            </div>
+            <div className={styles.contactLinks}>
+              <a href={whatsappUrl(r.whatsappGreeting)} target="_blank" rel="noopener noreferrer">
+                {r.whatsappButton}
+                <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
+              </a>
+              <a href={`mailto:${SITE.email}`}>
+                {r.emailButton}
+                <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
+              </a>
+            </div>
+          </Reveal>
+
+          <Reveal className={styles.essentialsHead} threshold={0.3}>
+            <h2 id="esencial-title" className={styles.essentialsTitle}>
+              {emphasis(r.benefitsTitle)}
+            </h2>
+          </Reveal>
+
+          <Reveal as="ul" className={styles.benefits} threshold={0.2}>
+            {BENEFITS.map((key, i) => (
+              <li key={key} className={styles.benefit}>
+                <span className={styles.benefitNumber} aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className={styles.benefitTitle}>{r.benefits[key].title}</h3>
+                <p className={styles.benefitText}>{r.benefits[key].text}</p>
+              </li>
+            ))}
+          </Reveal>
+        </section>
       </main>
       <Footer lang={lang} t={t.footer} nav={t.nav} />
     </PageTransition>

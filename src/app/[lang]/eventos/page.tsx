@@ -25,7 +25,7 @@ export default async function EventosPage() {
 
   return (
     <PageTransition>
-      <Navbar lang={lang} t={t.nav} />
+      <Navbar lang={lang} t={t.nav} start="glass" />
       <main id="top">
         <Hero
           t={hero}
