@@ -16,3 +16,11 @@
   object-fit: cover;
   object-position: center 60%;
 }
+
+// Con parallax: la foto es más alta que el marco y, al scrollear, baja
+// dentro de él (shift negativo = va más lenta que la página). El sobrante
+// arriba y abajo (12%) cubre todo el recorrido (8% de 124% ≈ 10%).
+.drift {
+  @include drift-layer(-8%);
+  inset: -12% 0;
+}

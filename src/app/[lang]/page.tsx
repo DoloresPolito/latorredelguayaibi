@@ -9,7 +9,6 @@ import QuietText from "@/components/QuietText/QuietText";
 import RoomsShowcase from "@/components/RoomsShowcase/RoomsShowcase";
 import Dining from "@/components/Dining/Dining";
 import EventsShowcase from "@/components/EventsShowcase/EventsShowcase";
-import ToneShift from "@/components/ToneShift/ToneShift";
 import Reviews from "@/components/Reviews/Reviews";
 import EnvironmentInvite from "@/components/EnvironmentInvite/EnvironmentInvite";
 import PageTransition from "@/components/PageTransition/PageTransition";
@@ -46,19 +45,14 @@ export default async function Home() {
         <FullBleedImage src="/images/laguna.jpg" alt={t.welcomePanel.imageAlt} />
         <QuietText t={t.quietText} />
         <RoomsShowcase lang={lang} t={t.roomsShowcase} />
-        {/* Gastronomía, eventos y entorno comparten el fondo: al llegar a
-            eventos pasa de crema a verde y sigue verde en la invitación al
-            entorno. Después, la foto de la biblioteca sube por encima de la
-            invitación (telón, como la laguna). Las reseñas quedan afuera, en
-            crema: el corte de verde a crema es el borde de abajo de la foto */}
-        <ToneShift targetId="eventos-home">
-          <Dining t={t.dining} />
-          <EventsShowcase lang={lang} t={t.eventsShowcase} />
-          <Curtain>
-            <EnvironmentInvite lang={lang} t={t.environmentInvite} />
-          </Curtain>
-          <FullBleedImage id="foto-casa" src="/images/libroshome.png" alt={t.environmentInvite.imageAlt} />
-        </ToneShift>
+        <Dining t={t.dining} />
+        <EventsShowcase lang={lang} t={t.eventsShowcase} />
+        {/* La foto de la biblioteca sube por encima de la invitación (telón,
+            como la laguna); shade bajo porque el fondo es claro */}
+        <Curtain shade={0.12}>
+          <EnvironmentInvite lang={lang} t={t.environmentInvite} />
+        </Curtain>
+        <FullBleedImage id="foto-casa" src="/images/libroshome.png" alt={t.environmentInvite.imageAlt} parallax />
         <Reviews t={t.reviews} />
       </main>
       <Footer lang={lang} t={t.footer} nav={t.nav} />

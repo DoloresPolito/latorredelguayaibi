@@ -1,9 +1,8 @@
 @use "abstracts" as *;
 
-// Colores a través de --tone-bg / --tone-fg (de <ToneShift>): sigue el
-// verde de eventos. Sin <ToneShift>, verde con textos crema.
-$bg: tone-bg(dark);
-$fg: tone-fg(dark);
+// Crema con textos verdes, como el resto del home.
+$bg: tone-bg(light);
+$fg: tone-fg(light);
 
 .section {
   background-color: $bg;

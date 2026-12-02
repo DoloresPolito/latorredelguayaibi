@@ -4,7 +4,7 @@ export const en: Dictionary = {
   meta: {
     title: "La Torre del Guayaibí",
     notFoundTitle: "Page not found — La Torre del Guayaibí",
-    description: "A boutique hotel in the heart of the Corrientes countryside, surrounded by nature.",
+    description: "A boutique hotel in the heart of the Corrientes countryside.",
     reservasTitle: "Bookings — La Torre del Guayaibí",
     reservasDescription:
       "Check availability at La Torre del Guayaibí. Choose your dates and we'll get back to you personally.",
@@ -54,7 +54,7 @@ export const en: Dictionary = {
 
   hero: {
     location: "Mercedes, Corrientes · Argentina",
-    tagline: "A singular retreat in the heart of the Corrientes countryside.",
+    tagline: "A boutique hotel in the heart of the Corrientes countryside, surrounded by nature.",
     cta: "Discover the tower",
     scroll: "Scroll",
     next: "Go to the next section",
@@ -301,12 +301,10 @@ export const en: Dictionary = {
   },
 
   entorno: {
-    depth: {
-      titleLine1: "Where the countryside",
-      titleLine2: "becomes horizon.",
-      scroll: "Scroll",
-      focusEyebrow: "As the sun goes down",
-      focusTitle: "The water holds on to *the last colours* of the day.",
+    hero: {
+      eyebrow: "As the sun goes down",
+      title: "The water holds on to the last colours of the day.",
+      next: "Go to the next section",
     },
     quietText: {
       lead: "Around La Torre, the landscape sets the pace.",

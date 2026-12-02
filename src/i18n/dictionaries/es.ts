@@ -5,7 +5,7 @@ export const es = {
   meta: {
     title: "La Torre del Guayaibí",
     notFoundTitle: "Página no encontrada — La Torre del Guayaibí",
-    description: "Hotel boutique en el corazón del campo correntino, rodeado de naturaleza.",
+    description: "Hotel boutique en el corazón del campo correntino.",
     reservasTitle: "Reservas — La Torre del Guayaibí",
     reservasDescription:
       "Consultá disponibilidad en La Torre del Guayaibí. Elegí tus fechas y te respondemos personalmente.",
@@ -57,7 +57,7 @@ export const es = {
   hero: {
     // Ubicación, chica arriba del nombre en el hero del home
     location: "Mercedes, Corrientes",
-    tagline: "Un refugio singular en el corazón del campo correntino.",
+    tagline: "Hotel boutique en el corazón del campo correntino, rodeado de naturaleza.",
     cta: "Descubrir la torre",
     scroll: "Scroll",
     next: "Ir a la siguiente sección",
@@ -316,16 +316,13 @@ export const es = {
     intro: "Contanos cuándo querés venir y nos pondremos en contacto a la brevedad para ayudarte a *organizar tu estadía.*",
   },
 
-  // Página Entorno: viaje entre fotos (EnvironmentDepth), texto, columnas de
+  // Página Entorno: foto de apertura (EnvironmentHero), texto, columnas de
   // fotos que se deslizan (EnvironmentColumns) y cierre con WhatsApp.
   entorno: {
-    depth: {
-      titleLine1: "Donde el campo",
-      titleLine2: "se vuelve horizonte.",
-      scroll: "Scroll",
-      // Texto sobre la foto que se agranda al final del recorrido
-      focusEyebrow: "Al caer el sol",
-      focusTitle: "El agua guarda *los últimos colores* del día.",
+    hero: {
+      eyebrow: "Al caer el sol",
+      title: "El agua guarda los últimos colores del día.",
+      next: "Ir a la siguiente sección",
     },
     quietText: {
       lead: "Alrededor de La Torre, el paisaje marca el ritmo.",

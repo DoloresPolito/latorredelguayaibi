@@ -1,12 +1,9 @@
 @use "abstracts" as *;
 
-// Colores a través de --tone-bg / --tone-fg (de <ToneShift>, que los anima
-// al pasar de claro a oscuro). Sin <ToneShift>, quedan los de siempre.
-$bg: tone-bg(dark);
-$fg: tone-fg(dark);
+// Crema con textos verdes, como el resto del home.
+$bg: tone-bg(light);
+$fg: tone-fg(light);
 
-// Verde oscuro con textos crema: contraste después de las secciones claras.
-// Dentro de <ToneShift> el fondo llega con una transición desde el crema.
 .section {
   background-color: $bg;
   color: $fg;

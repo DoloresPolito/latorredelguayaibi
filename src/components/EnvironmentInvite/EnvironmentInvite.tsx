@@ -13,8 +13,7 @@ type EnvironmentInviteProps = {
 
 /**
  * Invitación al entorno en el home, entre eventos y reseñas: texto
- * centrado con un botón a /entorno. Va dentro de <ToneShift>, así el verde
- * de eventos se estira hasta acá antes de volver al crema en las reseñas.
+ * centrado con un botón a /entorno.
  */
 export default function EnvironmentInvite({
   lang,

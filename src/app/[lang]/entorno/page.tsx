@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
-import EnvironmentDepth from "@/components/EnvironmentDepth/EnvironmentDepth";
+import EnvironmentHero from "@/components/EnvironmentHero/EnvironmentHero";
 import EnvironmentColumns from "@/components/EnvironmentColumns/EnvironmentColumns";
 import QuietText from "@/components/QuietText/QuietText";
 import EventsCta from "@/components/EventsCta/EventsCta";
 import PageTransition from "@/components/PageTransition/PageTransition";
 import { getDictionary, getLocale } from "@/i18n/getDictionary";
 import type { Dictionary } from "@/i18n/dictionaries/es";
-import { DEPTH_COUNT, getEntornoPhotos } from "@/config/entorno";
+import { HERO_PHOTO, getEntornoPhotos } from "@/config/entorno";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getDictionary();
@@ -18,8 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * Entorno, una galería en movimiento:
- * 1. Viaje entre fotos que flotan a distintas profundidades; al final una se
- *    abre a pantalla completa (EnvironmentDepth).
+ * 1. Foto a pantalla completa con una frase (EnvironmentHero).
  * 2. Texto que se enciende al scrollear.
  * 3. Columnas de fotos que se deslizan a distintas velocidades (EnvironmentColumns).
  * 4. Cierre con botón a WhatsApp.
@@ -33,9 +32,9 @@ export default async function EntornoPage() {
       <Navbar lang={lang} t={t.nav} />
       <main id="top">
         <Suspense>
-          <DepthPhotos e={e} />
+          <HeroPhoto e={e} />
         </Suspense>
-        <QuietText t={e.quietText} compact />
+        <QuietText id="entorno-texto" t={e.quietText} compact />
         <Suspense>
           <ColumnsPhotos e={e} />
         </Suspense>
@@ -53,9 +52,17 @@ export default async function EntornoPage() {
  */
 type GalleryProps = { e: Dictionary["entorno"] };
 
-async function DepthPhotos({ e }: GalleryProps) {
+async function HeroPhoto({ e }: GalleryProps) {
   const photos = await getEntornoPhotos();
-  return <EnvironmentDepth t={e.depth} images={e.images} fallbackAlt={e.imageFallback} photos={photos} />;
+  return (
+    <EnvironmentHero
+      t={e.hero}
+      images={e.images}
+      fallbackAlt={e.imageFallback}
+      photo={photos.find((p) => p.name === HERO_PHOTO)}
+      nextSectionId="entorno-texto"
+    />
+  );
 }
 
 async function ColumnsPhotos({ e }: GalleryProps) {
@@ -65,7 +72,7 @@ async function ColumnsPhotos({ e }: GalleryProps) {
       t={e.columns}
       images={e.images}
       fallbackAlt={e.imageFallback}
-      photos={photos.slice(DEPTH_COUNT + 1)}
+      photos={photos.filter((p) => p.name !== HERO_PHOTO)}
     />
   );
 }

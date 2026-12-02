@@ -7,16 +7,16 @@ import { connection } from "next/server";
  *
  * Cada archivo se llama "NN-nombre.jpg" (ej. "07-galeria-habitaciones.jpg").
  * El número decide el orden: para mover una foto, se le cambia el número.
- * - Las primeras DEPTH_COUNT (01–13, sin la 07) flotan en el viaje del principio.
- * - La siguiente (14) es la que se abre a pantalla completa con la frase.
- * - El resto va a las columnas, en orden: cada una a la columna más corta.
+ * - La de nombre HERO_PHOTO abre la página a pantalla completa, con la frase.
+ * - Todas las demás van a las columnas, en orden: cada una a la columna más corta.
  *
  * El "nombre" (lo que va después del número) busca la descripción de la
  * foto en entorno.images del diccionario, así que se puede cambiar el número
  * sin tocar nada más. Una foto nueva sin descripción usa entorno.imageFallback.
  */
 
-export const DEPTH_COUNT = 12;
+/** Foto de apertura (lo que va después del número en el nombre del archivo) */
+export const HERO_PHOTO = "pileta-atardecer";
 
 export type EntornoPhoto = {
   src: string;
