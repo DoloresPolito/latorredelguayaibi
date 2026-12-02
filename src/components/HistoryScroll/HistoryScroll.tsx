@@ -185,13 +185,14 @@ export default function HistoryScroll({ t }: HistoryScrollProps) {
           {/* 3. Fotos de las raíces, cada una con su forma */}
           <div className={`${styles.panel} ${styles.gallery}`}>
             <Photo image="tranquera" alt={img} free={{ height: 72, align: "start" }} sizes="(max-width: 768px) 90vw, 45vw" />
-            <Photo image="lapachos" alt={img} free={{ height: 50, align: "end" }} sizes="(max-width: 768px) 70vw, 32vw" />
           </div>
 
-          {/* 4. La estancia */}
-          <div className={`${styles.panel} ${styles.feature}`}>
-            <Chapter t={t.estancia} />
-            <Photo image="paisano" alt={img} sizes="(max-width: 768px) 85vw, 34vw" className={styles.featurePhoto} />
+          {/* 4. La estancia: bloque crema y foto de alto completo */}
+          <div className={`${styles.panel} ${styles.split}`}>
+            <div className={`${styles.colorBlock} ${styles.cream}`}>
+              <ChapterText t={t.estancia} />
+            </div>
+            <Photo image="paisano" alt={img} sizes="(max-width: 768px) 85vw, 34vw" className={styles.splitPhoto} />
           </div>
 
           {/* 5. Foto del campo */}
@@ -207,16 +208,15 @@ export default function HistoryScroll({ t }: HistoryScrollProps) {
             </div>
           </div>
 
-          {/* 7. La obra */}
+          {/* 7. La obra: foto y capítulo */}
           <div className={`${styles.panel} ${styles.feature}`}>
             <Photo image="obraViga" alt={img} sizes="(max-width: 768px) 85vw, 34vw" className={styles.featurePhoto} />
             <Chapter t={t.obra} />
-            <Photo image="obraGaleria" alt={img} free={{ height: 50 }} sizes="(max-width: 768px) 85vw, 40vw" />
           </div>
 
-          {/* 8. Otra foto de la obra */}
-          <div className={`${styles.panel} ${styles.gallery}`}>
-            <Photo image="obraTorreLejos" alt={img} free={{ height: 60 }} sizes="(max-width: 768px) 90vw, 45vw" />
+          {/* 8. Otra foto de la obra, de todo el alto de la pantalla */}
+          <div className={`${styles.panel} ${styles.split}`}>
+            <Photo image="obraTorreLejos" alt={img} free={{ height: 100 }} sizes="(max-width: 768px) 75vw, 75vh" />
           </div>
 
           {/* 9. La torre: título grande y foto */}

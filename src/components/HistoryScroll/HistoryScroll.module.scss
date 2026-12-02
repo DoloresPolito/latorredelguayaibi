@@ -330,7 +330,7 @@ $gap: 3vw;
 }
 
 // ─────────────────────────────────────────────
-// 4, 7 y 11. Foto, capítulo y otra foto
+// 7 y 11. Foto, capítulo y otra foto
 // ─────────────────────────────────────────────
 .feature {
   gap: $gap;
@@ -373,7 +373,7 @@ $gap: 3vw;
 }
 
 // ─────────────────────────────────────────────
-// 6 y 12. Foto de alto completo + bloque de color
+// 4, 6 y 12. Foto de alto completo + bloque de color
 // ─────────────────────────────────────────────
 .split {
   padding: 0;
@@ -421,6 +421,24 @@ $gap: 3vw;
 
 .clay {
   background-color: $terracotta;
+}
+
+// Mismo bloque pero con el fondo crema de la página y los colores de texto normales
+.cream {
+  background-color: $color-background;
+
+  .eyebrow {
+    color: $color-muted;
+  }
+
+  .serif {
+    color: $color-heading;
+  }
+
+  .small {
+    color: $color-body;
+    opacity: 1;
+  }
 }
 
 .forest {

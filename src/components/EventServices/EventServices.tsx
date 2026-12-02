@@ -19,7 +19,7 @@ const ITEMS = [
 
 /**
  * Propuestas para eventos en zigzag: foto apaisada y, debajo, número,
- * título, bajada y texto. Alternan a la derecha y a la izquierda, un poco
+ * título, bajada y texto. Alternan a la derecha y a la izquierda, corridas hacia el centro y
  * escalonadas.
  * - Al entrar, la foto aparece con un fundido subiendo apenas y la imagen
  *   se acomoda desde un zoom suave.

@@ -9,7 +9,7 @@
 // ─────────────────────────────────────────────
 // Zigzag. Mobile: una propuesta debajo de la otra, a todo el ancho.
 // Desktop: cada una ocupa la mitad del ancho, alternando derecha /
-// izquierda, con bastante aire entre una y otra.
+// izquierda pero corridas hacia el centro, con aire entre una y otra.
 // ─────────────────────────────────────────────
 .list {
   @include container;
@@ -25,15 +25,24 @@
   }
 }
 
+// Corridas hacia el centro: la de la derecha arranca un poco antes de la
+// mitad y la de la izquierda deja un margen, así se solapan en el medio y no
+// queda una columna vacía al costado de cada una.
 .item {
   @include mq(lg) {
-    width: calc(50% - #{$space-3});
+    width: 50%;
   }
 }
 
 .right {
   @include mq(lg) {
-    margin-left: auto;
+    margin-left: 34%;
+  }
+}
+
+.left {
+  @include mq(lg) {
+    margin-left: 16%;
   }
 }
 
