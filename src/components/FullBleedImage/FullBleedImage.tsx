@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Parallax from "@/components/Parallax/Parallax";
 import styles from "./FullBleedImage.module.scss";
@@ -8,6 +9,8 @@ type FullBleedImageProps = {
   id?: string;
   /** La foto se desplaza dentro del marco, más lenta que el scroll */
   parallax?: boolean;
+  /** En mobile (foto recortada en vertical): qué parte horizontal mostrar, ej. "85%" */
+  mobileFocusX?: string;
 };
 
 /**
@@ -16,8 +19,17 @@ type FullBleedImageProps = {
  * foto le pasa por encima, como en vesuvio.it. Con `parallax`, además, la
  * foto se mueve en sentido contrario dentro del marco mientras se scrollea.
  */
-export default function FullBleedImage({ src, alt, id, parallax = false }: FullBleedImageProps) {
-  const image = <Image src={src} alt={alt} fill sizes="100vw" className={styles.image} />;
+export default function FullBleedImage({ src, alt, id, parallax = false, mobileFocusX }: FullBleedImageProps) {
+  const image = (
+    <Image
+      src={src}
+      alt={alt}
+      fill
+      sizes="100vw"
+      className={styles.image}
+      style={mobileFocusX ? ({ "--mobile-focus-x": mobileFocusX } as CSSProperties) : undefined}
+    />
+  );
 
   return (
     <section id={id} className={styles.section} data-nav-theme="dark">

@@ -96,7 +96,8 @@
 }
 
 .location {
-  margin-bottom: $space-2;
+  // Misma separación del título que la frase de abajo
+  margin-bottom: var(--stack-gap);
   font-size: 11px;
   letter-spacing: 0.22em;
 

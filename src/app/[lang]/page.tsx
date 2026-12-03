@@ -44,7 +44,8 @@ export default async function Home() {
         <Curtain shade={0.12} desktopOnly>
           <WelcomePanel lang={lang} t={t.welcomePanel} />
         </Curtain>
-        <FullBleedImage src="/images/laguna.jpg" alt={t.welcomePanel.imageAlt} />
+        {/* En mobile, encuadre corrido a la derecha para que la canoa quede al centro */}
+        <FullBleedImage src="/images/laguna.jpg" alt={t.welcomePanel.imageAlt} mobileFocusX="85%" />
         <QuietText t={t.quietText} />
         <RoomsShowcase lang={lang} t={t.roomsShowcase} />
         <Dining t={t.dining} />

@@ -3,7 +3,6 @@ import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
 import LocationMap from "@/components/LocationMap/LocationMap";
 import PageTransition from "@/components/PageTransition/PageTransition";
-import { SITE } from "@/config/site";
 import { getDictionary, getLocale } from "@/i18n/getDictionary";
 import styles from "./page.module.scss";
 
@@ -31,7 +30,7 @@ export default async function ComoLlegarPage() {
             <p className={styles.text}>{c.text}</p>
           </header>
           <div className={styles.mapWrap}>
-            <LocationMap t={c.map} hotelName={SITE.name} />
+            <LocationMap t={c.map} hotelName={c.map.pinName} />
           </div>
         </section>
       </main>

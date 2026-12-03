@@ -52,7 +52,7 @@ export const en: Dictionary = {
   },
 
   opening: {
-    titleLine1: "La Torre",
+    titleLine1: "Torre",
     titleLine2: "del Guayaibí",
   },
 
@@ -355,7 +355,6 @@ export const en: Dictionary = {
       "torre-anochecer": "The tower and a tree lit up at nightfall",
       "casa-iluminada": "The stone house lit up at night, with warm light in the windows",
       "fiesta-noche": "A night celebration on the grounds, with violet lights and glowing braziers",
-      "cortinas-muelle": "White curtains blowing in the wind on the pier, with the low sun over the water",
       "living-biblioteca": "The living room with white sofas, a fireplace and the library up high",
       "living-chimenea": "The living room with the fireplace lit and large windows onto the grounds",
       "living-desde-arriba": "The living room seen from above, with white sofas, a wooden table and the fireplace",
@@ -521,6 +520,7 @@ export const en: Dictionary = {
     text: "La Torre lies just outside Mercedes, Corrientes, on the way to the Iberá Wetlands. Use the “Get directions” button on the map to open the route in Google Maps.",
     map: {
       ariaLabel: "Map showing the location of La Torre del Guayaibí",
+      pinName: "Torre del Guayaibí",
       directions: "Get directions",
       copyCoords: "Copy coordinates",
       copied: "Copied!",

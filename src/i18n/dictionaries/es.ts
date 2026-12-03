@@ -54,7 +54,7 @@ export const es = {
   },
 
   opening: {
-    titleLine1: "La Torre",
+    titleLine1: "Torre",
     titleLine2: "del Guayaibí",
   },
 
@@ -373,7 +373,6 @@ export const es = {
       "torre-anochecer": "La torre y un árbol iluminados al anochecer",
       "casa-iluminada": "La casa de piedra iluminada de noche, con luces cálidas en las ventanas",
       "fiesta-noche": "Una celebración de noche en el parque, con luces violetas y braseros encendidos",
-      "cortinas-muelle": "Cortinas blancas movidas por el viento en el muelle, con el sol bajo sobre el agua",
       "living-biblioteca": "El living con sillones blancos, chimenea y la biblioteca en lo alto",
       "living-chimenea": "El living con la chimenea encendida y grandes ventanales al parque",
       "living-desde-arriba": "El living visto desde arriba, con sillones blancos, mesa de madera y chimenea",
@@ -543,6 +542,8 @@ export const es = {
     text: "La Torre está en las afueras de Mercedes, Corrientes, camino a los Esteros del Iberá. Con el botón «Cómo llegar» del mapa abrís la ruta en Google Maps.",
     map: {
       ariaLabel: "Mapa con la ubicación de La Torre del Guayaibí",
+      // Nombre que acompaña al ícono de la torre en el mapa
+      pinName: "Torre del Guayaibí",
       directions: "Cómo llegar",
       copyCoords: "Copiar coordenadas",
       copied: "¡Copiadas!",

@@ -15,6 +15,11 @@
 .image {
   object-fit: cover;
   object-position: center 60%;
+
+  // En mobile la foto se recorta mucho a los costados: se puede elegir qué parte se ve
+  @include mq-down(md) {
+    object-position: var(--mobile-focus-x, center) 60%;
+  }
 }
 
 // Con parallax: la foto es más alta que el marco y, al scrollear, baja
