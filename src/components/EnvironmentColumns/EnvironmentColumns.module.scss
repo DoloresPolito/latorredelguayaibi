@@ -7,10 +7,12 @@
   overflow: clip;
   background-color: $color-background;
   color: $color-heading;
-  padding-bottom: $space-24;
+  // Para medir el ancho de columna en cqw (ver .grid)
+  container-type: inline-size;
+  padding-bottom: $space-16;
 
   @include mq(lg) {
-    padding-bottom: $space-32;
+    padding-bottom: $space-24;
   }
 }
 
@@ -81,19 +83,30 @@
   align-items: start;
   gap: $space-3;
   padding-inline: $space-3;
+  // Ancho de una columna (100cqw = ancho de la sección)
+  --col: calc((100cqw - #{$space-3 * 3}) / 2);
 
   @include mq(md) {
     grid-template-columns: repeat(4, 1fr);
     gap: $space-4;
     padding-inline: $space-4;
-    // Al final las columnas ya subieron (--shift) y dejaban una franja vacía
-    // antes del cierre: la sección termina antes y el borde las recorta
-    margin-bottom: -28vw;
+    --col: calc((100cqw - #{$space-4 * 5}) / 4);
   }
 
   @include mq(xl) {
     gap: $space-5;
     padding-inline: $space-5;
+    --col: calc((100cqw - #{$space-5 * 5}) / 4);
+  }
+
+  // Al final las columnas ya subieron (--shift) y dejaban una franja vacía
+  // antes del cierre: la sección se acorta eso (--trim, en anchos de columna,
+  // lo calcula EnvironmentColumns según las fotos) y el borde las recorta.
+  // Se deja un poco de aire ($space-12) para que las últimas fotos no queden
+  // cortadas por el borde. Sin animaciones las columnas no suben: no hay
+  // nada que recortar.
+  @media (prefers-reduced-motion: no-preference) {
+    margin-bottom: calc(#{$space-12} - var(--trim, 0) * var(--col));
   }
 }
 

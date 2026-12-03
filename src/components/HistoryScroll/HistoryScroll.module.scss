@@ -477,3 +477,109 @@ $gap: 3vw;
     clip-path: inset(calc((1 - var(--open)) * 24svh) calc((1 - var(--open)) * 22vw));
   }
 }
+
+// ─────────────────────────────────────────────
+// Mobile: todo en vertical, un panel debajo del otro y scroll normal
+// (HistoryScroll.tsx no mueve la tira debajo de md). Va al final para
+// ganarle a los anchos en vw y altos de pantalla de arriba.
+// ─────────────────────────────────────────────
+@include mq-down(md) {
+  .section {
+    height: auto;
+  }
+
+  .sticky {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+
+  .track {
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    will-change: auto;
+  }
+
+  .hero {
+    width: 100%;
+    height: 100svh;
+    translate: none;
+  }
+
+  .panel {
+    width: 100%;
+    height: auto;
+    padding: $space-12 6vw;
+  }
+
+  // Sin el corrimiento lateral dentro del marco: la foto se ve entera
+  .photoInner {
+    inset: 0;
+    translate: none;
+    will-change: auto;
+  }
+
+  .intro {
+    padding-top: $space-16;
+  }
+
+  .column,
+  .aside,
+  .featurePhoto,
+  .splitPhoto {
+    width: 100%;
+  }
+
+  // Fotos con su forma real: todo el ancho y alto según su proporción
+  .free {
+    width: 100%;
+    height: auto;
+  }
+
+  .gallery {
+    justify-content: center;
+  }
+
+  .feature {
+    flex-direction: column;
+    gap: $space-8;
+  }
+
+  .featurePhoto {
+    aspect-ratio: 4 / 5;
+  }
+
+  .aside {
+    justify-content: flex-start;
+  }
+
+  // Foto y bloque de color, uno debajo del otro y de borde a borde
+  .split {
+    flex-direction: column;
+    padding: 0;
+  }
+
+  .splitPhoto {
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+
+  .colorBlock {
+    width: 100%;
+    height: auto;
+    padding: $space-16 6vw;
+
+    // El texto va antes que la foto (la idea y hoy tienen la foto primero)
+    order: -1;
+  }
+
+  .next {
+    width: 100%;
+    height: 100svh;
+  }
+  // Fotos que en mobile no se muestran (el paisano y los anteojos)
+  .hideMobile {
+    display: none;
+  }
+}

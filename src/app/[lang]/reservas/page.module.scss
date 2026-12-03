@@ -43,10 +43,15 @@ $media-width: 42%; // ancho de la foto fija (desktop)
 
 .benefits {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: $space-8 0;
+  // Mobile: una columna, 4 filas
+  grid-template-columns: minmax(0, 1fr);
   margin-top: $space-12;
   border-top: $border-width solid rgba($butter, 0.25);
+
+  @include mq(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $space-8 0;
+  }
 
   @include mq(lg) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -57,12 +62,25 @@ $media-width: 42%; // ancho de la foto fija (desktop)
 }
 
 .benefit {
-  padding: $space-6 $space-4 0 0;
+  padding: $space-6 0;
 
-  // Separadores verticales entre columnas
-  &:nth-child(even) {
-    padding-left: $space-4;
-    border-left: $border-width solid rgba($butter, 0.25);
+  // Mobile: separadores horizontales entre filas
+  &:not(:first-child) {
+    border-top: $border-width solid rgba($butter, 0.25);
+  }
+
+  @include mq(md) {
+    padding: $space-6 $space-4 0 0;
+
+    &:not(:first-child) {
+      border-top: 0;
+    }
+
+    // Separadores verticales entre columnas
+    &:nth-child(even) {
+      padding-left: $space-4;
+      border-left: $border-width solid rgba($butter, 0.25);
+    }
   }
 
   @include mq(lg) {

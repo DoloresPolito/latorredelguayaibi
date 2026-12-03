@@ -66,6 +66,18 @@ function split(photos: EntornoPhoto[], n: number) {
   return columns;
 }
 
+/**
+ * Cuánto queda vacío abajo cuando las columnas ya subieron (en anchos de
+ * columna): el alto de la grilla menos donde termina la columna más baja.
+ * La sección se acorta eso (ver .grid en el SCSS), así el cierre queda cerca
+ * de las últimas fotos.
+ */
+function trimOf(columns: EntornoPhoto[][]) {
+  const heights = columns.map((items) => items.reduce((sum, p) => sum + heightOf(p), 0) - GAP);
+  const ends = heights.map((h, c) => h * (1 - SHIFTS[c] / 100));
+  return Math.max(0, Math.max(...heights) - Math.max(...ends));
+}
+
 /** Recorte según la forma de la foto, sin estirar de más las muy anchas o altas. */
 const ratioOf = (p: EntornoPhoto) => Math.min(1.6, Math.max(0.6, p.width / p.height)).toFixed(3);
 
@@ -88,9 +100,16 @@ export default function EnvironmentColumns({ t, images, fallbackAlt, photos, id 
         </h2>
       </Reveal>
 
-      {([4, 2] as const).map((n) => (
-        <Parallax key={n} className={`${styles.grid} ${n === 4 ? styles.desktop : styles.mobile}`} cssFallback>
-          {split(photos, n).map((items, c) => (
+      {([4, 2] as const).map((n) => {
+        const columns = split(photos, n);
+        return (
+        <Parallax
+          key={n}
+          className={`${styles.grid} ${n === 4 ? styles.desktop : styles.mobile}`}
+          style={{ "--trim": trimOf(columns).toFixed(3) } as CSSProperties}
+          cssFallback
+        >
+          {columns.map((items, c) => (
             <ul key={c} className={styles.column} style={{ "--shift": `${SHIFTS[c]}%` } as CSSProperties}>
               {items.map((image) => (
                 <li key={image.src} className={styles.item} style={{ "--ratio": ratioOf(image) } as CSSProperties}>
@@ -107,7 +126,8 @@ export default function EnvironmentColumns({ t, images, fallbackAlt, photos, id 
             </ul>
           ))}
         </Parallax>
-      ))}
+        );
+      })}
     </section>
   );
 }

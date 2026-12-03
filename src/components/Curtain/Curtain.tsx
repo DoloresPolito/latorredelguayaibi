@@ -10,7 +10,19 @@ type CurtainProps = {
   lag?: number;
   /** Oscurecimiento máximo mientras la sección siguiente lo tapa (0 a 1) */
   shade?: number;
+  /**
+   * Frenar de a poco: el contenido arranca a la velocidad del scroll y se va
+   * quedando atrás (curva ease-in), sin cambio brusco de velocidad. Hace
+   * falta en las secciones del medio de la página: el efecto empieza cuando
+   * su borde de arriba toca el tope de la pantalla, con la sección siguiente
+   * ya a mitad de camino, y si frena de golpe se nota un tirón. Una sección
+   * que arranca arriba de todo (el hero) puede ir lineal: ya está quieta.
+   */
+  smooth?: boolean;
 };
+
+/** Curva ease-in (cuadrática): la misma que cubic-bezier(0.11, 0, 0.5, 0) del SCSS */
+const easeIn = (p: number) => p * p;
 
 /**
  * Efecto "telón" (como en vesuvio.it): mientras la sección sale por arriba,
@@ -27,7 +39,7 @@ type CurtainProps = {
  * celulares el contenido llegaba un frame tarde y "temblaba". El JS queda
  * solo como respaldo para navegadores viejos.
  */
-export default function Curtain({ children, lag = 0.5, shade = 0.4 }: CurtainProps) {
+export default function Curtain({ children, lag = 0.5, shade = 0.4, smooth = true }: CurtainProps) {
   const ref = useRef<HTMLDivElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
   const veilRef = useRef<HTMLSpanElement>(null);
@@ -40,7 +52,8 @@ export default function Curtain({ children, lag = 0.5, shade = 0.4 }: CurtainPro
       if (!inner || !veil) return;
       const rect = el.getBoundingClientRect();
       // 0 con el borde de arriba en el tope de la pantalla → 1 cuando ya salió entera
-      const p = Math.max(0, Math.min(1, -rect.top / Math.max(1, rect.height)));
+      const linear = Math.max(0, Math.min(1, -rect.top / Math.max(1, rect.height)));
+      const p = smooth ? easeIn(linear) : linear;
       inner.style.transform = p > 0 ? `translate3d(0, ${(p * rect.height * lag).toFixed(1)}px, 0)` : "";
       veil.style.opacity = (p * shade).toFixed(3);
     },
@@ -53,7 +66,7 @@ export default function Curtain({ children, lag = 0.5, shade = 0.4 }: CurtainPro
   return (
     <div
       ref={ref}
-      className={styles.curtain}
+      className={`${styles.curtain} ${smooth ? styles.smooth : ""}`}
       style={{ "--curtain-lag": lag, "--curtain-shade": shade } as CSSProperties}
       data-curtain
     >

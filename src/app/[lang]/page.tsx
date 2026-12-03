@@ -27,7 +27,8 @@ export default async function Home() {
       <main id="top">
         {/* "Telón" (como vesuvio.it): el panel de bienvenida sube por encima
             del hero y la foto a todo el ancho sube por encima del panel */}
-        <Curtain>
+        {/* El hero arranca arriba de todo: el telón puede ir lineal */}
+        <Curtain smooth={false}>
           <Hero
             t={t.hero}
             image={{ src: heroImage, width: 1672, height: 941, alt: t.hero.imageAlt }}

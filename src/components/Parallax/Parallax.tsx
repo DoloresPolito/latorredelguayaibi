@@ -1,12 +1,13 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useRef, type CSSProperties, type ReactNode } from "react";
 import { prefersReducedMotion, supportsScrollTimeline, useScrollFrame } from "@/lib/useScrollFrame";
 import styles from "./Parallax.module.scss";
 
 type ParallaxProps = {
   children: ReactNode;
   className?: string;
+  style?: CSSProperties;
   /**
    * El CSS del componente ya hace el movimiento con animation-timeline (va
    * sincronizado con el scroll nativo): el JS solo corre como respaldo en
@@ -21,7 +22,7 @@ type ParallaxProps = {
  * El movimiento lo define el CSS (ver mixin drift-layer). Solo calcula
  * mientras está visible, y no hace nada si se pidió reducir animaciones.
  */
-export default function Parallax({ children, className, cssFallback = false }: ParallaxProps) {
+export default function Parallax({ children, className, style, cssFallback = false }: ParallaxProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   useScrollFrame(
@@ -39,7 +40,7 @@ export default function Parallax({ children, className, cssFallback = false }: P
   );
 
   return (
-    <div ref={ref} className={[styles.timeline, className].filter(Boolean).join(" ")}>
+    <div ref={ref} className={[styles.timeline, className].filter(Boolean).join(" ")} style={style}>
       {children}
     </div>
   );

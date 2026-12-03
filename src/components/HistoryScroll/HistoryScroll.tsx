@@ -8,6 +8,9 @@ import { prefersReducedMotion, useScrollFrame } from "@/lib/useScrollFrame";
 import Logo from "@/components/Logo/Logo";
 import styles from "./HistoryScroll.module.scss";
 
+/** En mobile (debajo de md, ver $breakpoints) la historia se lee en vertical */
+const isVertical = () => window.matchMedia("(max-width: 767.98px)").matches;
+
 type HistoryScrollProps = {
   t: Dictionary["historia"];
 };
@@ -100,6 +103,14 @@ export default function HistoryScroll({ t }: HistoryScrollProps) {
     if (!section || !track) return;
 
     const measure = () => {
+      if (isVertical()) {
+        // Recorrido vertical normal: el alto lo da el contenido
+        section.style.height = "";
+        track.style.transform = "";
+        section.style.setProperty("--hero", "0px");
+        layout.current = { distance: 0, shifts: [] };
+        return;
+      }
       const distance = Math.max(0, track.scrollWidth - window.innerWidth);
       section.style.height = `${distance + window.innerHeight}px`;
       const trackLeft = track.getBoundingClientRect().left;
@@ -126,9 +137,22 @@ export default function HistoryScroll({ t }: HistoryScrollProps) {
     (section) => {
       const track = trackRef.current;
       if (!track) return;
-      const { distance, shifts } = layout.current;
       const vw = window.innerWidth;
       const vh = window.innerHeight;
+
+      // Mobile: sin tira horizontal. --rel se mide en altos de pantalla
+      // (solo lo usan el zoom de las fotos y la foto final que se abre).
+      if (isVertical()) {
+        for (const el of track.querySelectorAll<HTMLElement>("[data-shift]")) {
+          const r = el.getBoundingClientRect();
+          const rel = (r.top + r.height / 2 - vh / 2) / vh;
+          if (rel > -1.5 && rel < 1.5) el.style.setProperty("--rel", rel.toFixed(4));
+          if (rel < 0.4 && !el.hasAttribute("data-seen")) el.setAttribute("data-seen", "");
+        }
+        return;
+      }
+
+      const { distance, shifts } = layout.current;
       const rect = section.getBoundingClientRect();
       const progress = Math.max(0, Math.min(1, -rect.top / Math.max(1, rect.height - vh)));
       const x = progress * distance;
@@ -192,7 +216,7 @@ export default function HistoryScroll({ t }: HistoryScrollProps) {
             <div className={`${styles.colorBlock} ${styles.cream}`}>
               <ChapterText t={t.estancia} />
             </div>
-            <Photo image="paisano" alt={img} sizes="(max-width: 768px) 85vw, 34vw" className={styles.splitPhoto} />
+            <Photo image="paisano" alt={img} sizes="(max-width: 768px) 85vw, 34vw" className={`${styles.splitPhoto} ${styles.hideMobile}`} />
           </div>
 
           {/* 5. Foto del campo */}
@@ -224,7 +248,7 @@ export default function HistoryScroll({ t }: HistoryScrollProps) {
             <p className={styles.eyebrow}>{t.torre.eyebrow}</p>
             <h2 className={styles.serifLarge}>{t.torre.title}</h2>
             <p className={styles.small}>{t.torre.text}</p>
-            <Photo image="anteojos" alt={img} free={{ height: 26, align: "start" }} sizes="(max-width: 768px) 84vw, 32vw" className={styles.wholePhoto} />
+            <Photo image="anteojos" alt={img} free={{ height: 26, align: "start" }} sizes="(max-width: 768px) 84vw, 32vw" className={`${styles.wholePhoto} ${styles.hideMobile}`} />
           </div>
 
           {/* 10. Foto de la biblioteca, al costado del texto */}
