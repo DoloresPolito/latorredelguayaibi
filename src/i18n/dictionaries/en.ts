@@ -269,6 +269,8 @@ export const en: Dictionary = {
     prev: "Previous review",
     next: "Next review",
     slideLabel: "Review {n} of {total}",
+    readMore: "Read more",
+    readLess: "Read less",
   },
 
   reservas: {

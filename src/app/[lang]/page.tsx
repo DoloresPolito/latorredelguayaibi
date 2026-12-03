@@ -40,7 +40,8 @@ export default async function Home() {
           />
         </Curtain>
         {/* shade bajo: sobre el fondo claro, más oscuro se ve sucio */}
-        <Curtain shade={0.12}>
+        {/* En mobile sin telón: entorpece el scroll */}
+        <Curtain shade={0.12} desktopOnly>
           <WelcomePanel lang={lang} t={t.welcomePanel} />
         </Curtain>
         <FullBleedImage src="/images/laguna.jpg" alt={t.welcomePanel.imageAlt} />
@@ -50,7 +51,7 @@ export default async function Home() {
         <EventsShowcase lang={lang} t={t.eventsShowcase} />
         {/* La foto de la biblioteca sube por encima de la invitación (telón,
             como la laguna); shade bajo porque el fondo es claro */}
-        <Curtain shade={0.12}>
+        <Curtain shade={0.12} desktopOnly>
           <EnvironmentInvite lang={lang} t={t.environmentInvite} />
         </Curtain>
         <FullBleedImage id="foto-casa" src="/images/libroshome.png" alt={t.environmentInvite.imageAlt} parallax />

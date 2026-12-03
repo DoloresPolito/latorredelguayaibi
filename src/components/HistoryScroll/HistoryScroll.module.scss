@@ -574,9 +574,16 @@ $gap: 3vw;
     order: -1;
   }
 
+  // La foto de las almenas ya aparece abierta y en color: sin el efecto
+  // de abrirse con el scroll
   .next {
+    --open: 1;
     width: 100%;
     height: 100svh;
+  }
+
+  .nextImage {
+    will-change: auto;
   }
   // Fotos que en mobile no se muestran (el paisano y los anteojos)
   .hideMobile {

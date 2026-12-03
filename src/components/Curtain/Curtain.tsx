@@ -19,7 +19,15 @@ type CurtainProps = {
    * que arranca arriba de todo (el hero) puede ir lineal: ya está quieta.
    */
   smooth?: boolean;
+  /**
+   * Sin efecto en mobile (menos de 768px, el breakpoint md): ahí el contenido
+   * scrollea normal. En celulares el telón entorpece el scroll.
+   */
+  desktopOnly?: boolean;
 };
+
+/** Debajo del breakpoint md (mismo valor que $breakpoints en el SCSS) */
+const isMobile = () => window.matchMedia("(max-width: 767.98px)").matches;
 
 /** Curva ease-in (cuadrática): la misma que cubic-bezier(0.11, 0, 0.5, 0) del SCSS */
 const easeIn = (p: number) => p * p;
@@ -39,7 +47,7 @@ const easeIn = (p: number) => p * p;
  * celulares el contenido llegaba un frame tarde y "temblaba". El JS queda
  * solo como respaldo para navegadores viejos.
  */
-export default function Curtain({ children, lag = 0.5, shade = 0.4, smooth = true }: CurtainProps) {
+export default function Curtain({ children, lag = 0.5, shade = 0.4, smooth = true, desktopOnly = false }: CurtainProps) {
   const ref = useRef<HTMLDivElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
   const veilRef = useRef<HTMLSpanElement>(null);
@@ -50,6 +58,11 @@ export default function Curtain({ children, lag = 0.5, shade = 0.4, smooth = tru
       const inner = innerRef.current;
       const veil = veilRef.current;
       if (!inner || !veil) return;
+      if (desktopOnly && isMobile()) {
+        inner.style.transform = "";
+        veil.style.opacity = "";
+        return;
+      }
       const rect = el.getBoundingClientRect();
       // 0 con el borde de arriba en el tope de la pantalla → 1 cuando ya salió entera
       const linear = Math.max(0, Math.min(1, -rect.top / Math.max(1, rect.height)));
@@ -66,7 +79,7 @@ export default function Curtain({ children, lag = 0.5, shade = 0.4, smooth = tru
   return (
     <div
       ref={ref}
-      className={`${styles.curtain} ${smooth ? styles.smooth : ""}`}
+      className={[styles.curtain, smooth && styles.smooth, desktopOnly && styles.desktopOnly].filter(Boolean).join(" ")}
       style={{ "--curtain-lag": lag, "--curtain-shade": shade } as CSSProperties}
       data-curtain
     >

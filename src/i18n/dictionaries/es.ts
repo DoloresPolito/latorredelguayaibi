@@ -283,6 +283,8 @@ export const es = {
     prev: "Reseña anterior",
     next: "Reseña siguiente",
     slideLabel: "Reseña {n} de {total}",
+    readMore: "Leer más",
+    readLess: "Leer menos",
   },
 
   reservas: {

@@ -59,15 +59,6 @@ $fg: tone-fg(light);
     transition-delay: 250ms, 250ms, 0s; // entra cuando la anterior ya se fue
   }
 
-  // Mobile: la más larga es muy alta y dejaba huecos enormes en las cortas.
-  // Solo la activa ocupa lugar; las demás quedan encima, sin alto propio.
-  @include mq-down(md) {
-    &:not([data-active="true"]) {
-      position: absolute;
-      inset: 0 0 auto;
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
     translate: none;
     transition: none;
@@ -84,6 +75,43 @@ $fg: tone-fg(light);
 
   @include mq(lg) {
     font-size: clamp(22px, 1.75vw, 28px);
+  }
+}
+
+// Mobile: las largas se cortan con "…" (todas quedan del mismo alto y las
+// flechas no se mueven). "Leer más" la despliega entera.
+.quote p {
+  @include mq-down(md) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 6;
+    line-clamp: 6;
+    overflow: hidden;
+
+    &[data-expanded="true"] {
+      display: block;
+      -webkit-line-clamp: unset;
+      line-clamp: unset;
+      overflow: visible;
+    }
+  }
+}
+
+.more {
+  margin-top: $space-4;
+  padding: $space-1 0;
+  border: none;
+  border-bottom: $border-width solid fade($fg, 0.35);
+  background: none;
+  font-family: $font-ui;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: fade($fg, 0.8);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: $border-width solid $fg;
+    outline-offset: 3px;
   }
 }
 

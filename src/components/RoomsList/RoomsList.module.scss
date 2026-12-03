@@ -156,6 +156,11 @@ $bg: $forest; // el verde oscuro del manifiesto
   @media (prefers-reduced-motion: reduce) {
     transform: none;
   }
+
+  // En mobile la foto queda quieta en el marco: el movimiento entorpecía el scroll
+  @include mq-down(md) {
+    transform: none;
+  }
 }
 
 .image {

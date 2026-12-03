@@ -108,3 +108,10 @@
 .eyebrow { @include enter(500ms); }
 .title { @include enter(700ms); }
 .down { @include enter(1200ms); }
+
+// En mobile, sin el botón redondo para bajar a la sección siguiente
+.down {
+  @include mq-down(md) {
+    display: none;
+  }
+}

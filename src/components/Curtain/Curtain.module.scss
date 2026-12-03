@@ -52,6 +52,14 @@
     .smooth .veil {
       animation-timing-function: cubic-bezier(0.11, 0, 0.5, 0);
     }
+
+    // Sin telón en mobile (prop desktopOnly): scroll normal
+    .desktopOnly .inner,
+    .desktopOnly .veil {
+      @include mq-down(md) {
+        animation: none;
+      }
+    }
   }
 }
 

@@ -23,4 +23,11 @@
 .drift {
   @include drift-layer(-8%);
   inset: -12% 0;
+
+  // En mobile, sin parallax: la foto queda quieta en el marco
+  @include mq-down(md) {
+    inset: 0;
+    transform: none;
+    animation: none;
+  }
 }

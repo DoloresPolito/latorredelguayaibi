@@ -108,6 +108,17 @@ $panel-fg: $forest;
   }
 }
 
+// En mobile, sin parallax: título y párrafo scrollean con el panel
+// (moverse a distinto ritmo que el dedo entorpecía el scroll)
+.title,
+.aside {
+  @include mq-down(md) {
+    transform: none;
+    animation: none;
+    will-change: auto;
+  }
+}
+
 @keyframes welcome-drift {
   from {
     transform: translate3d(0, var(--drift), 0);

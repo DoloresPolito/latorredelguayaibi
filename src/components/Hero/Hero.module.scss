@@ -367,3 +367,10 @@
     opacity: 0;
   }
 }
+
+// En mobile, sin el botón redondo para bajar a la sección siguiente
+.down {
+  @include mq-down(md) {
+    display: none;
+  }
+}
